@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Isbitaalka ALIXSAAN - Financial System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'IBM Plex Sans Arabic', sans-serif; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: #0f172a; color: #e2e8f0; min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+    * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 15px; width: 100%; }
+    .header { background: #1e293b; padding: 12px 16px; border-radius: 12px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; gap: 10px; }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-logo { width: 36px; height: 36px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+    .header-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .header-title { font-size: 16px; font-weight: 700; }
+    .header-subtitle { font-size: 11px; color: #94a3b8; }
+    .btn { cursor: pointer; border: none; font-weight: 600; border-radius: 8px; transition: all 0.2s; font-size: 13px; white-space: nowrap; }
+    .btn-primary { background: #0ea5e9; color: white; padding: 10px 16px; }
+    .btn-danger { background: #ef4444; color: white; padding: 10px 16px; }
+    .btn-success { background: #10b981; color: white; padding: 10px 16px; }
+    .btn-purple { background: #8b5cf6; color: white; padding: 10px 16px; }
+    .btn-teal { background: #14b8a6; color: white; padding: 10px 16px; }
+    .btn-yellow { background: #f59e0b; color: white; padding: 10px 16px; }
+    .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #94a3b8; padding: 10px 16px; }
+    .btn:hover { opacity: 0.85; transform: scale(0.98); }
+    .btn:active { transform: scale(0.95); }
+    .btn-sm { display: inline-block; cursor: pointer; border: none; font-weight: 600; border-radius: 6px; font-size: 10px; padding: 4px 8px; margin: 1px; background: #334155; color: #e2e8f0; transition: all 0.15s; white-space: nowrap; }
+    .btn-sm:hover { opacity: 0.8; }
+    .btn-sm-red { background: rgba(239,68,68,0.25); color: #ef4444; }
+    .btn-sm-yellow { background: rgba(245,158,11,0.25); color: #f59e0b; }
+    .btn-sm-purple { background: rgba(139,92,246,0.25); color: #a78bfa; }
+    .btn-sm-green { background: rgba(16,185,129,0.25); color: #10b981; }
+    .btn-sm-teal { background: rgba(20,184,166,0.25); color: #14b8a6; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 15px; }
+    @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+    .stat-card { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 14px 8px; text-align: center; transition: transform 0.2s; }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-value { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+    .stat-label { font-size: 11px; color: #94a3b8; }
+    .stat-red .stat-value { color: #ef4444; }
+    .stat-blue .stat-value { color: #0ea5e9; }
+    .stat-green .stat-value { color: #10b981; }
+    .stat-yellow .stat-value { color: #f59e0b; }
+    .stat-teal .stat-value { color: #14b8a6; }
+    .nav { display: flex; gap: 6px; margin-bottom: 15px; flex-wrap: wrap; }
+    .nav-btn { background: transparent; border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 13px; transition: all 0.2s; white-space: nowrap; }
+    .nav-btn:hover { background: rgba(255,255,255,0.05); }
+    .nav-btn.active { background: #0ea5e9; border-color: #0ea5e9; color: white; }
+    .nav-btn.red { background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.3); color: #ef4444; }
+    .nav-btn.red.active { background: #ef4444; color: white; }
+    .nav-btn.green { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); color: #10b981; }
+    .nav-btn.green.active { background: #10b981; color: white; }
+    .nav-btn.teal { background: rgba(20,184,166,0.1); border-color: rgba(20,184,166,0.3); color: #14b8a6; }
+    .nav-btn.teal.active { background: #14b8a6; color: white; }
+    .card { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; gap: 8px; }
+    .card-title { margin: 0; font-size: 15px; }
+    .card-title.red { color: #ef4444; }
+    .card-title.green { color: #10b981; }
+    .card-title.teal { color: #14b8a6; }
+    .card-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .badge { background: #ef4444; color: white; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+    .badge-green { background: #10b981; }
+    .badge-teal { background: #14b8a6; }
+    .input { width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #e2e8f0; font-size: 14px; margin-bottom: 10px; transition: border-color 0.2s; }
+    .input:focus { outline: none; border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14,165,233,0.15); }
+    select.input { appearance: auto; }
+    .filter-row { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+    .filter-row .input { margin: 0; }
+    .filter-row label { font-size: 10px; color: #64748b; display: block; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+    .filter-group { display: flex; flex-direction: column; min-width: 120px; }
+    .filter-group.grow { flex: 1; min-width: 150px; }
+    .date-range { display: flex; gap: 6px; align-items: center; }
+    .date-range span { color: #475569; font-size: 12px; font-weight: 600; }
+    .filter-bar { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .filter-bar-title { font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .filter-bar-title svg { width: 14px; height: 14px; }
+    .quick-dates { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .quick-date-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #94a3b8; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 500; transition: all 0.15s; white-space: nowrap; }
+    .quick-date-btn:hover { background: rgba(14,165,233,0.15); border-color: rgba(14,165,233,0.3); color: #0ea5e9; }
+    .quick-date-btn.active { background: rgba(14,165,233,0.2); border-color: #0ea5e9; color: #0ea5e9; font-weight: 700; }
+    .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; min-width: 700px; }
+    th, td { padding: 10px 6px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); white-space: nowrap; }
+    th { font-size: 10px; font-weight: 600; color: #94a3b8; text-transform: uppercase; background: rgba(255,255,255,0.02); position: sticky; top: 0; }
+    td { font-size: 12px; }
+    tr:hover { background: rgba(255,255,255,0.02); }
+    .empty-state { padding: 30px; text-align: center; color: #94a3b8; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; align-items: flex-start; justify-content: center; z-index: 1000; padding: 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; backdrop-filter: blur(4px); animation: fadeIn 0.2s; }
+    .modal-box { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; width: 100%; max-width: 500px; margin: 20px 0; animation: slideUp 0.25s; }
+    .modal-box.large { max-width: 95vw; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 15px; }
+    .login-box { width: 100%; max-width: 400px; }
+    .login-tabs { display: flex; }
+    .login-tab { flex: 1; padding: 12px; text-align: center; cursor: pointer; font-weight: 600; font-size: 13px; border: 2px solid transparent; transition: all 0.2s; }
+    .login-tab.user { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); border-radius: 10px 0 0 0; color: rgba(16,185,129,0.7); }
+    .login-tab.user.active { background: rgba(16,185,129,0.2); border-color: #10b981; color: #10b981; }
+    .login-tab.admin { background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.3); border-radius: 0; color: rgba(239,68,68,0.7); }
+    .login-tab.admin.active { background: rgba(239,68,68,0.2); border-color: #ef4444; color: #ef4444; }
+    .login-tab.financial { background: rgba(20,184,166,0.1); border-color: rgba(20,184,166,0.3); border-radius: 0 10px 0 0; color: rgba(20,184,166,0.7); }
+    .login-tab.financial.active { background: rgba(20,184,166,0.2); border-color: #14b8a6; color: #14b8a6; }
+    .login-forms { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 0 0 10px 10px; padding: 20px; }
+    .login-form { display: none; }
+    .login-form.active { display: block; }
+    .login-form h2 { font-size: 15px; margin-bottom: 14px; text-align: center; }
+    .login-btn { width: 100%; padding: 12px; font-size: 14px; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; color: white; transition: all 0.2s; }
+    .login-btn:hover { opacity: 0.9; transform: scale(0.99); }
+    .login-btn:active { transform: scale(0.97); }
+    .login-btn.user { background: linear-gradient(135deg, #10b981, #059669); }
+    .login-btn.admin { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    .login-btn.financial { background: linear-gradient(135deg, #14b8a6, #0d9488); }
+    .badge-role { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 9px; font-weight: 600; }
+    .badge-user { background: rgba(16,185,129,0.2); color: #10b981; }
+    .badge-admin { background: rgba(239,68,68,0.2); color: #ef4444; }
+    .badge-financial { background: rgba(20,184,166,0.2); color: #14b8a6; }
+    .amount-in { color: #10b981; font-weight: 600; }
+    .amount-out { color: #ef4444; font-weight: 600; }
+    .toast-container { position: fixed; top: 15px; right: 15px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast { padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; color: white; animation: toastIn 0.3s, toastOut 0.3s 2.2s forwards; pointer-events: auto; box-shadow: 0 8px 25px rgba(0,0,0,0.4); backdrop-filter: blur(10px); }
+    .toast-ok { background: linear-gradient(135deg, rgba(16,185,129,0.95), rgba(5,150,105,0.95)); }
+    .toast-err { background: linear-gradient(135deg, rgba(239,68,68,0.95), rgba(220,38,38,0.95)); }
+    @keyframes toastIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateY(-20px); } }
+    .gender-selector { display: flex; gap: 8px; margin-bottom: 10px; }
+    .gender-option { flex: 1; padding: 10px; border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; text-align: center; cursor: pointer; font-weight: 600; font-size: 13px; transition: all 0.2s; }
+    .gender-option:hover { border-color: rgba(255,255,255,0.3); }
+    .gender-option.active-male { border-color: #0ea5e9; background: rgba(14,165,233,0.15); color: #0ea5e9; }
+    .gender-option.active-female { border-color: #ec4899; background: rgba(236,72,153,0.15); color: #ec4899; }
+    .summary-bar { display: flex; gap: 12px; flex-wrap: wrap; padding: 10px 14px; background: rgba(255,255,255,0.03); border-radius: 8px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.06); }
+    .summary-item { font-size: 12px; color: #94a3b8; }
+    .summary-item b { color: #e2e8f0; }
+    .type-in { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 9px; font-weight: 700; background: rgba(16,185,129,0.2); color: #10b981; }
+    .type-out { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 9px; font-weight: 700; background: rgba(239,68,68,0.2); color: #ef4444; }
+    .template-preview { border: 2px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px; cursor: pointer; transition: all 0.2s; text-align: center; }
+    .template-preview:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+    .template-preview.active { border-color: #0ea5e9; background: rgba(14,165,233,0.1); box-shadow: 0 0 0 3px rgba(14,165,233,0.2); }
+    .template-preview .tp-name { font-size: 12px; font-weight: 700; margin-top: 8px; }
+    .template-preview .tp-desc { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+    .color-btn { width: 32px; height: 32px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; transition: all 0.2s; }
+    .color-btn:hover { transform: scale(1.15); }
+    .color-btn.active { border-color: white; box-shadow: 0 0 0 3px rgba(255,255,255,0.3); }
+    .clear-filter-btn { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #ef4444; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600; transition: all 0.15s; white-space: nowrap; display: flex; align-items: center; gap: 4px; }
+    .clear-filter-btn:hover { background: rgba(239,68,68,0.25); }
+    .active-filter-tag { display: inline-flex; align-items: center; gap: 4px; background: rgba(14,165,233,0.15); border: 1px solid rgba(14,165,233,0.3); color: #0ea5e9; padding: 3px 8px; border-radius: 20px; font-size: 10px; font-weight: 600; }
+    .active-filter-tag .remove { cursor: pointer; opacity: 0.7; font-size: 14px; line-height: 1; }
+    .active-filter-tag .remove:hover { opacity: 1; }
+
+    /* PDF Preview Modal Styles */
+    .pdf-preview-modal { max-width: 700px; }
+    .orientation-selector { display: flex; gap: 12px; margin-bottom: 16px; }
+    .orientation-option { flex: 1; padding: 16px 12px; border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.25s; position: relative; overflow: hidden; }
+    .orientation-option:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+    .orientation-option.active { border-color: #0ea5e9; background: rgba(14,165,233,0.12); box-shadow: 0 0 0 3px rgba(14,165,233,0.2); }
+    .orientation-option .orient-icon { margin: 0 auto 8px; border: 2px solid rgba(255,255,255,0.3); border-radius: 4px; transition: all 0.2s; }
+    .orientation-option.active .orient-icon { border-color: #0ea5e9; background: rgba(14,165,233,0.1); }
+    .orientation-option .orient-label { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+    .orientation-option .orient-desc { font-size: 10px; color: #64748b; }
+    .orientation-option.active .orient-label { color: #0ea5e9; }
+    .orientation-option .orient-check { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 11px; transition: all 0.2s; }
+    .orientation-option.active .orient-check { background: #0ea5e9; border-color: #0ea5e9; color: white; }
+    .pdf-preview-frame { width: 100%; height: 400px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: #111827; margin-bottom: 14px; }
+    .pdf-preview-actions { display: flex; gap: 10px; }
+    .pdf-info-bar { display: flex; gap: 12px; flex-wrap: wrap; padding: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; margin-bottom: 12px; font-size: 11px; color: #94a3b8; }
+    .pdf-info-bar b { color: #e2e8f0; }
+    .pdf-info-bar .info-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+
+    @media (max-width: 480px) {
+      .container { padding: 10px; }
+      .header { padding: 10px 12px; }
+      .header-title { font-size: 14px; }
+      .stat-value { font-size: 22px; }
+      .nav-btn { padding: 8px 10px; font-size: 12px; }
+      .filter-group { min-width: 100px; }
+      .quick-date-btn { padding: 4px 8px; font-size: 10px; }
+      .pdf-preview-frame { height: 280px; }
+      .orientation-option { padding: 12px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast-container"></div>
+
+  <!-- LOGIN -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-box">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="width:55px;height:55px;background:rgba(255,255,255,0.1);border-radius:12px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+          <img id="loginLogo" src="" style="display:none;width:100%;height:100%;object-fit:contain;">
+          <span id="loginLogoPlaceholder" style="font-size:24px;">H</span>
+        </div>
+        <h1 style="font-size:22px;margin:0 0 4px;">ALIXSAAN</h1>
+        <p style="color:#94a3b8;font-size:12px;margin:0;">Hospital Management System</p>
+      </div>
+      <div class="login-tabs">
+        <div class="login-tab user active" onclick="switchTab('user')">User</div>
+        <div class="login-tab admin" onclick="switchTab('admin')">Admin</div>
+        <div class="login-tab financial" onclick="switchTab('financial')">Finance</div>
+      </div>
+      <div class="login-forms">
+        <div class="login-form active" id="userForm">
+          <h2 style="color:#10b981;">User Login</h2>
+          <input type="text" id="userUser" class="input" placeholder="Username">
+          <input type="password" id="userPass" class="input" placeholder="Password" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter')loginUser()">
+          <button class="login-btn user" onclick="loginUser()">Login</button>
+        </div>
+        <div class="login-form" id="adminForm">
+          <h2 style="color:#ef4444;">Admin Login</h2>
+          <input type="text" id="adminUser" class="input" placeholder="Admin Username">
+          <input type="password" id="adminPass" class="input" placeholder="Password" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter')loginAdmin()">
+          <button class="login-btn admin" onclick="loginAdmin()">Login</button>
+        </div>
+        <div class="login-form" id="financialForm">
+          <h2 style="color:#14b8a6;">Financial Login</h2>
+          <input type="text" id="finUser" class="input" placeholder="Username">
+          <input type="password" id="finPass" class="input" placeholder="Password" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter')loginFinancial()">
+          <button class="login-btn financial" onclick="loginFinancial()">Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="mainApp" style="display:none;">
+    <div class="container">
+      <div class="header">
+        <div class="header-left">
+          <div class="header-logo">
+            <img id="headerLogo" src="" style="display:none;">
+            <span id="headerLogoPlaceholder" style="font-size:20px;">H</span>
+          </div>
+          <div>
+            <div class="header-title">Isbitaalka ALIXSAAN</div>
+            <div class="header-subtitle" id="roleDisplay">User</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="currentDateTime" style="font-size:11px;color:#94a3b8;"></span>
+          <button class="btn btn-danger" onclick="logout()">Ka bax</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="topStats">
+        <div class="stat-card stat-red"><div class="stat-value" id="statQueue">0</div><div class="stat-label">Numberka</div></div>
+        <div class="stat-card stat-blue"><div class="stat-value" id="statToday">0</div><div class="stat-label">Maanta</div></div>
+        <div class="stat-card stat-green"><div class="stat-value" id="statFree">0</div><div class="stat-label">Bilaash</div></div>
+        <div class="stat-card stat-yellow"><div class="stat-value" id="statMoney">$0</div><div class="stat-label">Lacagta</div></div>
+      </div>
+
+      <div class="nav" id="mainNav"></div>
+
+      <!-- QUEUE TAB -->
+      <div id="tab-queue">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title red">Bukaanada Maanta</h3>
+            <div class="card-actions">
+              <span class="badge" id="queueCount">0</span>
+              <button class="btn btn-purple" onclick="openPdfPreviewModal('queue')">PDF Preview</button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <div class="filter-bar-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Filter Taariikh
+            </div>
+            <div class="quick-dates" id="queueQuickDates">
+              <button class="quick-date-btn active" onclick="setQueueQuickDate('today',this)">Maanta</button>
+              <button class="quick-date-btn" onclick="setQueueQuickDate('yesterday',this)">Shalay</button>
+              <button class="quick-date-btn" onclick="setQueueQuickDate('week',this)">Todobaadkan</button>
+              <button class="quick-date-btn" onclick="setQueueQuickDate('month',this)">Bishan</button>
+            </div>
+            <div class="filter-row">
+              <div class="filter-group"><label>Laga bilaabo</label><input type="date" id="queueFromDate" class="input" onchange="renderQueue()"></div>
+              <div class="filter-group"><label>Ilaa</label><input type="date" id="queueToDate" class="input" onchange="renderQueue()"></div>
+              <div class="filter-group"><label>Xaalad</label><select id="queueFilterStatus" class="input" onchange="renderQueue()"><option value="">Dhammaan</option><option value="paid">La Bixiyay</option><option value="free">Bilaash</option></select></div>
+              <div class="filter-group"><label>Jinsiga</label><select id="queueFilterGender" class="input" onchange="renderQueue()"><option value="">Dhammaan</option><option value="male">Lab</option><option value="female">Dhedig</option></select></div>
+              <div style="display:flex;align-items:flex-end;"><button class="clear-filter-btn" onclick="clearQueueFilters()" style="height:42px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Clear</button></div>
+            </div>
+            <div id="queueActiveFilters" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          </div>
+          <div class="summary-bar" id="queueSummary"></div>
+          <div class="table-container">
+            <table><thead><tr><th>No.</th><th>PID</th><th>Date</th><th>Magaca</th><th>Gender</th><th>Phone</th><th>Fees</th><th>Disc</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="queueTableBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIST TAB -->
+      <div id="tab-list" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Dhammaan Bukaanada</h3>
+            <div class="card-actions">
+              <span class="badge badge-green" id="totalCount">0</span>
+              <button class="btn btn-purple" onclick="openPdfPreviewModal('all')">PDF Preview</button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <div class="filter-bar-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Raadi & Filter
+            </div>
+            <div class="quick-dates" id="listQuickDates">
+              <button class="quick-date-btn" onclick="setListQuickDate('today',this)">Maanta</button>
+              <button class="quick-date-btn" onclick="setListQuickDate('yesterday',this)">Shalay</button>
+              <button class="quick-date-btn" onclick="setListQuickDate('week',this)">Todobaadkan</button>
+              <button class="quick-date-btn" onclick="setListQuickDate('month',this)">Bishan</button>
+              <button class="quick-date-btn" onclick="setListQuickDate('year',this)">Sannadkan</button>
+              <button class="quick-date-btn active" onclick="setListQuickDate('all',this)">Dhammaan</button>
+            </div>
+            <div class="filter-row">
+              <div class="filter-group grow"><label>Raadi (Magac, PID, Phone)</label><input type="text" id="search" class="input" placeholder="Raadi..." oninput="filterList()"></div>
+              <div class="filter-group"><label>Laga bilaabo</label><input type="date" id="listFromDate" class="input" onchange="filterList()"></div>
+              <div class="filter-group"><label>Ilaa</label><input type="date" id="listToDate" class="input" onchange="filterList()"></div>
+            </div>
+            <div class="filter-row">
+              <div class="filter-group"><label>Xaalad</label><select id="filterStatus" class="input" onchange="filterList()"><option value="">Dhammaan</option><option value="paid">La Bixiyay</option><option value="free">Bilaash</option></select></div>
+              <div class="filter-group"><label>Jinsiga</label><select id="listFilterGender" class="input" onchange="filterList()"><option value="">Dhammaan</option><option value="male">Lab</option><option value="female">Dhedig</option></select></div>
+              <div class="filter-group"><label>Da'da (Min)</label><input type="number" id="listAgeMin" class="input" placeholder="0" min="0" oninput="filterList()"></div>
+              <div class="filter-group"><label>Da'da (Max)</label><input type="number" id="listAgeMax" class="input" placeholder="150" min="0" oninput="filterList()"></div>
+              <div style="display:flex;align-items:flex-end;"><button class="clear-filter-btn" onclick="clearListFilters()" style="height:42px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Clear</button></div>
+            </div>
+            <div id="listActiveFilters" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          </div>
+          <div class="summary-bar" id="listSummary"></div>
+          <div class="table-container">
+            <table><thead><tr><th>No.</th><th>PID</th><th>Date</th><th>Magaca</th><th>Gender</th><th>Age</th><th>Phone</th><th>Fees</th><th>Disc</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="allPatients"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADD PATIENT TAB -->
+      <div id="tab-add" style="display:none;">
+        <div class="card" style="max-width:500px;margin:0 auto;">
+          <h3 style="margin:0 0 14px;font-size:15px;">Bukaan Cusub</h3>
+          <div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:14px;text-align:center;margin-bottom:14px;">
+            <p style="font-size:11px;color:#94a3b8;margin:0 0 4px;">Numberka Xidiga:</p>
+            <p style="font-size:28px;font-weight:700;color:#ef4444;margin:0;" id="newNo">1</p>
+          </div>
+          <label style="font-size:11px;display:block;margin-bottom:4px;">Magaca Bukaanka *</label>
+          <input type="text" id="addName" class="input" placeholder="Magaca bukaanka">
+          <label style="font-size:11px;display:block;margin-bottom:4px;">Jinsiga</label>
+          <div class="gender-selector">
+            <div class="gender-option" id="genderMale" onclick="selectGender('male')">Lab (Male)</div>
+            <div class="gender-option" id="genderFemale" onclick="selectGender('female')">Dhedig (Female)</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div><label style="font-size:11px;display:block;margin-bottom:4px;">Da'da</label><input type="number" id="addAge" class="input" placeholder="0" min="0" max="150" style="margin:0;"></div>
+            <div><label style="font-size:11px;display:block;margin-bottom:4px;">Taariikh</label><input type="date" id="addDate" class="input" style="margin:0;"></div>
+          </div>
+          <label style="font-size:11px;display:block;margin-bottom:4px;">Telefoon *</label>
+          <input type="tel" id="addPhone" class="input" placeholder="Telefoonka">
+          <label style="font-size:11px;display:block;margin-bottom:4px;">Cinwaan</label>
+          <input type="text" id="addAddress" class="input" placeholder="Cinwaanka">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div><label style="font-size:11px;display:block;margin:10px 0 4px;">Fees ($)</label><input type="number" id="addFees" class="input" value="0" min="0" step="0.01" style="margin:0;"></div>
+            <div><label style="font-size:11px;display:block;margin:10px 0 4px;">Discount ($)</label><input type="number" id="addDisc" class="input" value="0" min="0" step="0.01" style="margin:0;"></div>
+          </div>
+          <div style="background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.3);border-radius:8px;padding:10px;text-align:center;margin:10px 0;">
+            <span style="font-size:11px;color:#94a3b8;">Total: </span>
+            <span style="font-size:18px;font-weight:700;color:#0ea5e9;" id="addTotal">$0.00</span>
+          </div>
+          <label style="font-size:11px;display:block;margin:10px 0 4px;">Xaalad</label>
+          <select id="addStatus" class="input"><option value="paid">La Bixiyay (Paid)</option><option value="free">Bilaash (Free)</option></select>
+          <button class="btn btn-primary" style="width:100%;margin-top:14px;padding:14px;font-size:15px;" onclick="addPatient()">Diiwaan Geli</button>
+        </div>
+      </div>
+
+      <!-- FINANCIAL TAB -->
+      <div id="tab-financial" style="display:none;">
+        <div class="stats-grid">
+          <div class="stat-card stat-green"><div class="stat-value" id="finTotalIn">$0</div><div class="stat-label">Soo Gashay</div></div>
+          <div class="stat-card stat-red"><div class="stat-value" id="finTotalOut">$0</div><div class="stat-label">Baxday</div></div>
+          <div class="stat-card stat-blue"><div class="stat-value" id="finBalance">$0</div><div class="stat-label">Haraaga</div></div>
+          <div class="stat-card stat-teal"><div class="stat-value" id="finCount">0</div><div class="stat-label">Dhaqdhaqaaq</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title teal">Financial Records</h3>
+            <div class="card-actions">
+              <button class="btn btn-teal" onclick="openAddTransactionModal()">Cusub</button>
+              <button class="btn btn-purple" onclick="openPdfPreviewModal('financial')">PDF Preview</button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <div class="filter-bar-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Filter Dhaqaale
+            </div>
+            <div class="quick-dates" id="finQuickDates">
+              <button class="quick-date-btn" onclick="setFinQuickDate('today',this)">Maanta</button>
+              <button class="quick-date-btn" onclick="setFinQuickDate('yesterday',this)">Shalay</button>
+              <button class="quick-date-btn" onclick="setFinQuickDate('week',this)">Todobaadkan</button>
+              <button class="quick-date-btn" onclick="setFinQuickDate('month',this)">Bishan</button>
+              <button class="quick-date-btn" onclick="setFinQuickDate('year',this)">Sannadkan</button>
+              <button class="quick-date-btn active" onclick="setFinQuickDate('all',this)">Dhammaan</button>
+            </div>
+            <div class="filter-row">
+              <div class="filter-group grow"><label>Raadi (Magac, ID, Account)</label><input type="text" id="finSearch" class="input" placeholder="Raadi..." oninput="filterTransactions()"></div>
+              <div class="filter-group"><label>Laga bilaabo</label><input type="date" id="finFromDate" class="input" onchange="filterTransactions()"></div>
+              <div class="filter-group"><label>Ilaa</label><input type="date" id="finToDate" class="input" onchange="filterTransactions()"></div>
+            </div>
+            <div class="filter-row">
+              <div class="filter-group"><label>Nooca</label><select id="finFilterType" class="input" onchange="filterTransactions()"><option value="">Dhammaan</option><option value="in">Soo Gashay (Income)</option><option value="out">Baxday (Expense)</option></select></div>
+              <div class="filter-group"><label>Min Amount ($)</label><input type="number" id="finMinAmount" class="input" placeholder="0" min="0" step="0.01" oninput="filterTransactions()"></div>
+              <div class="filter-group"><label>Max Amount ($)</label><input type="number" id="finMaxAmount" class="input" placeholder="∞" min="0" step="0.01" oninput="filterTransactions()"></div>
+              <div style="display:flex;align-items:flex-end;"><button class="clear-filter-btn" onclick="clearFinFilters()" style="height:42px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Clear</button></div>
+            </div>
+            <div id="finActiveFilters" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          </div>
+          <div class="summary-bar" id="finSummary"></div>
+          <div class="table-container">
+            <table><thead><tr><th>ID</th><th>Date</th><th>Name</th><th>Account</th><th>Soo Gashay</th><th>Baxday</th><th>Haraaga</th><th>Type</th><th>Details</th><th>Action</th></tr></thead><tbody id="finTableBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB -->
+      <div id="tab-admin" style="display:none;">
+        <div class="card">
+          <h3 style="margin:0 0 14px;font-size:15px;">Admin Panel</h3>
+          <div style="background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:12px;margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h4 style="margin:0;font-size:13px;color:#10b981;">Users</h4>
+              <button class="btn btn-success" style="padding:6px 12px;font-size:11px;" onclick="showAddUser('user')">+ User</button>
+            </div>
+            <div class="table-container"><table><thead><tr><th>Username</th><th>Password</th><th>Role</th><th>Action</th></tr></thead><tbody id="usersTable"></tbody></table></div>
+          </div>
+          <div style="background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:12px;margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h4 style="margin:0;font-size:13px;color:#ef4444;">Admins</h4>
+              <button class="btn btn-danger" style="padding:6px 12px;font-size:11px;" onclick="showAddUser('admin')">+ Admin</button>
+            </div>
+            <div class="table-container"><table><thead><tr><th>Username</th><th>Password</th><th>Role</th><th>Action</th></tr></thead><tbody id="adminsTable"></tbody></table></div>
+          </div>
+          <div style="background:rgba(20,184,166,0.05);border:1px solid rgba(20,184,166,0.2);border-radius:8px;padding:12px;margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h4 style="margin:0;font-size:13px;color:#14b8a6;">Financial Users</h4>
+              <button class="btn btn-teal" style="padding:6px 12px;font-size:11px;" onclick="showAddUser('financial')">+ Finance</button>
+            </div>
+            <div class="table-container"><table><thead><tr><th>Username</th><th>Password</th><th>Role</th><th>Action</th></tr></thead><tbody id="financialsTable"></tbody></table></div>
+          </div>
+
+          <h4 style="margin:0 0 10px;font-size:13px;">Logo</h4>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+            <div style="width:45px;height:45px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;">
+              <img id="adminLogo" src="" style="display:none;width:100%;height:100%;object-fit:contain;">
+              <span id="adminLogoPlaceholder" style="font-size:20px;">H</span>
+            </div>
+            <div style="flex:1;min-width:150px;"><input type="file" id="logoFile" accept="image/*" class="input" style="margin:0;" onchange="uploadLogo()"></div>
+            <button class="btn btn-danger" style="padding:10px 14px;" onclick="delLogo()">Tirtir</button>
+          </div>
+
+          <h4 style="margin:0 0 10px;font-size:13px;">Warqadda - Header</h4>
+          <input type="text" id="setHeader1" class="input" placeholder="Line 1 - Hospital Name (Bold)">
+          <input type="text" id="setHeader2" class="input" placeholder="Line 2 - Subtitle">
+          <input type="text" id="setHeader3" class="input" placeholder="Line 3 - Address/Phone">
+          <input type="text" id="setHeader4" class="input" placeholder="Line 4 - Extra Info" style="margin-bottom:12px;">
+
+          <h4 style="margin:0 0 10px;font-size:13px;">Warqadda - Footer</h4>
+          <input type="text" id="setFooter1" class="input" placeholder="Footer Line 1">
+          <input type="text" id="setFooter2" class="input" placeholder="Footer Line 2">
+          <input type="text" id="setFooter3" class="input" placeholder="Footer Line 3" style="margin-bottom:12px;">
+
+          <h4 style="margin:0 0 10px;font-size:13px;">Cabbirka Qoraalka</h4>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+            <div><label style="font-size:11px;display:block;margin-bottom:4px;">Header Size (pt)</label><input type="number" id="setFontHeader" class="input" value="12" min="8" max="20" style="margin:0;"></div>
+            <div><label style="font-size:11px;display:block;margin-bottom:4px;">Body Size (pt)</label><input type="number" id="setFontBody" class="input" value="9" min="6" max="16" style="margin:0;"></div>
+          </div>
+
+          <h4 style="margin:18px 0 10px;font-size:13px;color:#8b5cf6;">PDF Naqshad (Template)</h4>
+          <div style="background:rgba(139,92,246,0.05);border:1px solid rgba(139,92,246,0.2);border-radius:8px;padding:14px;margin-bottom:12px;">
+            <label style="font-size:11px;display:block;margin-bottom:8px;">Naqshad Dooro</label>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
+              <div class="template-preview" id="tpl_classic" onclick="selectTemplate('classic')">
+                <div style="height:60px;border-radius:6px;background:linear-gradient(180deg,#1e3a5f 0%,#1e3a5f 30%,#fff 30%);border:1px solid #ddd;position:relative;overflow:hidden;">
+                  <div style="position:absolute;top:4px;left:50%;transform:translateX(-50%);width:8px;height:8px;background:rgba(255,255,255,0.5);border-radius:50%;"></div>
+                  <div style="position:absolute;top:22px;left:10%;right:10%;height:2px;background:#ddd;"></div>
+                </div>
+                <div class="tp-name">Classic</div><div class="tp-desc">Professional</div>
+              </div>
+              <div class="template-preview" id="tpl_modern" onclick="selectTemplate('modern')">
+                <div style="height:60px;border-radius:6px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);position:relative;overflow:hidden;">
+                  <div style="position:absolute;top:24px;left:0;right:0;bottom:0;background:rgba(255,255,255,0.95);border-radius:6px 6px 0 0;"></div>
+                  <div style="position:absolute;bottom:0;left:0;right:0;height:6px;background:linear-gradient(135deg,#667eea,#764ba2);"></div>
+                </div>
+                <div class="tp-name">Modern</div><div class="tp-desc">Gradient</div>
+              </div>
+              <div class="template-preview" id="tpl_minimal" onclick="selectTemplate('minimal')">
+                <div style="height:60px;border-radius:6px;background:#fff;border:1px solid #e2e8f0;position:relative;overflow:hidden;">
+                  <div style="position:absolute;top:6px;left:50%;transform:translateX(-50%);width:40px;height:2px;background:#333;"></div>
+                  <div style="position:absolute;top:18px;left:10%;right:10%;height:1px;background:#e2e8f0;"></div>
+                </div>
+                <div class="tp-name">Minimal</div><div class="tp-desc">Clean</div>
+              </div>
+            </div>
+
+            <label style="font-size:11px;display:block;margin-bottom:8px;">Midabka Header</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+              <div class="color-btn" style="background:#1e3a5f" onclick="selectPdfColor('#1e3a5f')" id="clr_1e3a5f"></div>
+              <div class="color-btn" style="background:#0ea5e9" onclick="selectPdfColor('#0ea5e9')" id="clr_0ea5e9"></div>
+              <div class="color-btn" style="background:#14b8a6" onclick="selectPdfColor('#14b8a6')" id="clr_14b8a6"></div>
+              <div class="color-btn" style="background:#10b981" onclick="selectPdfColor('#10b981')" id="clr_10b981"></div>
+              <div class="color-btn" style="background:#8b5cf6" onclick="selectPdfColor('#8b5cf6')" id="clr_8b5cf6"></div>
+              <div class="color-btn" style="background:#ef4444" onclick="selectPdfColor('#ef4444')" id="clr_ef4444"></div>
+              <div class="color-btn" style="background:#f59e0b" onclick="selectPdfColor('#f59e0b')" id="clr_f59e0b"></div>
+              <div class="color-btn" style="background:#000000" onclick="selectPdfColor('#000000')" id="clr_000000"></div>
+            </div>
+
+            <label style="font-size:11px;display:block;margin-bottom:8px;">Midabka Table</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+              <div class="color-btn" style="background:#0ea5e9" onclick="selectTableColor('#0ea5e9')" id="tclr_0ea5e9"></div>
+              <div class="color-btn" style="background:#14b8a6" onclick="selectTableColor('#14b8a6')" id="tclr_14b8a6"></div>
+              <div class="color-btn" style="background:#10b981" onclick="selectTableColor('#10b981')" id="tclr_10b981"></div>
+              <div class="color-btn" style="background:#8b5cf6" onclick="selectTableColor('#8b5cf6')" id="tclr_8b5cf6"></div>
+              <div class="color-btn" style="background:#ef4444" onclick="selectTableColor('#ef4444')" id="tclr_ef4444"></div>
+              <div class="color-btn" style="background:#1e3a5f" onclick="selectTableColor('#1e3a5f')" id="tclr_1e3a5f"></div>
+              <div class="color-btn" style="background:#000000" onclick="selectTableColor('#000000')" id="tclr_000000"></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div><label style="font-size:11px;display:block;margin-bottom:4px;">Border Style</label><select id="setPdfBorder" class="input" style="margin:0;"><option value="lined">Lined</option><option value="grid">Grid</option><option value="none">None</option></select></div>
+              <div><label style="font-size:11px;display:block;margin-bottom:4px;">Page Size</label><select id="setPdfSize" class="input" style="margin:0;"><option value="a4">A4</option><option value="a5">A5</option><option value="letter">Letter</option></select></div>
+            </div>
+            <div style="margin-top:10px;">
+              <label style="font-size:11px;display:block;margin-bottom:4px;"><input type="checkbox" id="setPdfShowLogo" checked style="margin-right:6px;">Logo PDF ku muuji</label>
+              <label style="font-size:11px;display:block;margin-bottom:4px;"><input type="checkbox" id="setPdfShowDate" checked style="margin-right:6px;">Taariikh muuji</label>
+              <label style="font-size:11px;display:block;margin-bottom:4px;"><input type="checkbox" id="setPdfShowSummary" checked style="margin-right:6px;">Summary Box muuji</label>
+            </div>
+          </div>
+
+          <h4 style="margin:0 0 10px;font-size:13px;">Default Fees</h4>
+          <input type="number" id="setDefaultFees" class="input" placeholder="Default fee" min="0" step="0.01" style="margin-bottom:12px;">
+          <button class="btn btn-primary" style="width:100%;" onclick="saveSettings()">Save Settings</button>
+
+          <h4 style="margin:18px 0 10px;font-size:13px;">Backup & Restore</h4>
+          <input type="file" id="backupFile" accept=".json" class="input" style="margin-bottom:10px;">
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-primary" style="flex:1;" onclick="importBackup()">Import</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="exportBackup()">Export</button>
+          </div>
+          <div style="margin-top:18px;padding:12px;background:rgba(239,68,68,0.1);border:1px solid #ef4444;border-radius:8px;">
+            <h4 style="margin:0 0 10px;font-size:12px;color:#ef4444;">Danger Zone</h4>
+            <div style="display:flex;gap:10px;">
+              <button class="btn btn-danger" style="flex:1;" onclick="resetPatients()">Delete Patients</button>
+              <button class="btn btn-danger" style="flex:1;" onclick="resetTransactions()">Delete Financial</button>
+            </div>
+            <button class="btn btn-danger" style="width:100%;margin-top:8px;" onclick="resetAll()">Delete ALL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+window.jsPDF = window.jspdf.jsPDF;
+
+let patients=[], transactions=[], users=[], admins=[], financials=[];
+let config = {
+  header_line1:'ISBITAALKA ALIXSAAN', header_line2:'Hospital Management System',
+  header_line3:'', header_line4:'',
+  footer_line1:'Thank you for choosing us', footer_line2:'', footer_line3:'',
+  font_header:12, font_body:9, default_fees:0,
+  pdf_template:'classic', pdf_color:'#1e3a5f', pdf_table_color:'#0ea5e9',
+  pdf_border:'grid', pdf_size:'a4',
+  pdf_show_logo:true, pdf_show_date:true, pdf_show_summary:true
+};
+let queue={date:'',no:0}, logo=null, pid=1, currentUser=null, finId=1, selectedGender='';
+
+// ====== PDF PREVIEW STATE ======
+let pendingPdfType = null;
+let pendingPdfOrientation = 'portrait';
+
+function hexToRgb(h){h=h.replace('#','');return[parseInt(h.substring(0,2),16),parseInt(h.substring(2,4),16),parseInt(h.substring(4,6),16)];}
+function darkenColor(rgb, factor){ return rgb.map(c => Math.max(0, Math.floor(c * factor))); }
+function lightenColor(rgb, factor){ return rgb.map(c => Math.min(255, Math.floor(c + (255 - c) * factor))); }
+function showToast(m,ok=true){const e=document.createElement('div');e.className='toast '+(ok?'toast-ok':'toast-err');e.textContent=m;document.getElementById('toast').appendChild(e);setTimeout(()=>{if(e.parentNode)e.remove();},2500);}
+function today(){return new Date().toISOString().split('T')[0];}
+function formatDate(d){if(!d)return'-';try{const p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];}catch(e){return d;}}
+function formatMoney(n){ return n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function stripEmojis(s){if(!s)return'';return String(s).replace(/[\u{1F300}-\u{1FAFF}]/gu,'').replace(/[\u{2600}-\u{27BF}]/gu,'').replace(/[\uFE0F\u200D]/g,'').replace(/\s{2,}/g,' ').trim();}
+
+function getYesterday(){ const d=new Date(); d.setDate(d.getDate()-1); return d.toISOString().split('T')[0]; }
+function getWeekStart(){ const d=new Date(); const day=d.getDay(); const diff=d.getDate()-day+(day===0?-6:1); d.setDate(diff); return d.toISOString().split('T')[0]; }
+function getMonthStart(){ const d=new Date(); return new Date(d.getFullYear(),d.getMonth(),1).toISOString().split('T')[0]; }
+function getYearStart(){ return new Date().getFullYear()+'-01-01'; }
+
+function setQueueQuickDate(period, btn){
+  document.querySelectorAll('#queueQuickDates .quick-date-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const fromEl=document.getElementById('queueFromDate'), toEl=document.getElementById('queueToDate'), td=today();
+  switch(period){ case 'today':fromEl.value=td;toEl.value=td;break; case 'yesterday':fromEl.value=getYesterday();toEl.value=getYesterday();break; case 'week':fromEl.value=getWeekStart();toEl.value=td;break; case 'month':fromEl.value=getMonthStart();toEl.value=td;break; case 'all':fromEl.value='';toEl.value='';break; }
+  renderQueue();
+}
+function setListQuickDate(period, btn){
+  document.querySelectorAll('#listQuickDates .quick-date-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const fromEl=document.getElementById('listFromDate'), toEl=document.getElementById('listToDate'), td=today();
+  switch(period){ case 'today':fromEl.value=td;toEl.value=td;break; case 'yesterday':fromEl.value=getYesterday();toEl.value=getYesterday();break; case 'week':fromEl.value=getWeekStart();toEl.value=td;break; case 'month':fromEl.value=getMonthStart();toEl.value=td;break; case 'year':fromEl.value=getYearStart();toEl.value=td;break; case 'all':fromEl.value='';toEl.value='';break; }
+  filterList();
+}
+function setFinQuickDate(period, btn){
+  document.querySelectorAll('#finQuickDates .quick-date-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const fromEl=document.getElementById('finFromDate'), toEl=document.getElementById('finToDate'), td=today();
+  switch(period){ case 'today':fromEl.value=td;toEl.value=td;break; case 'yesterday':fromEl.value=getYesterday();toEl.value=getYesterday();break; case 'week':fromEl.value=getWeekStart();toEl.value=td;break; case 'month':fromEl.value=getMonthStart();toEl.value=td;break; case 'year':fromEl.value=getYearStart();toEl.value=td;break; case 'all':fromEl.value='';toEl.value='';break; }
+  filterTransactions();
+}
+
+function clearQueueFilters(){
+  document.getElementById('queueFromDate').value=today();document.getElementById('queueToDate').value=today();document.getElementById('queueFilterStatus').value='';document.getElementById('queueFilterGender').value='';
+  document.querySelectorAll('#queueQuickDates .quick-date-btn').forEach(b=>b.classList.remove('active'));document.querySelector('#queueQuickDates .quick-date-btn').classList.add('active');renderQueue();
+}
+function clearListFilters(){
+  document.getElementById('search').value='';document.getElementById('listFromDate').value='';document.getElementById('listToDate').value='';document.getElementById('filterStatus').value='';document.getElementById('listFilterGender').value='';document.getElementById('listAgeMin').value='';document.getElementById('listAgeMax').value='';
+  document.querySelectorAll('#listQuickDates .quick-date-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('#listQuickDates .quick-date-btn').forEach(b=>{if(b.textContent==='Dhammaan')b.classList.add('active');});filterList();
+}
+function clearFinFilters(){
+  document.getElementById('finSearch').value='';document.getElementById('finFromDate').value='';document.getElementById('finToDate').value='';document.getElementById('finFilterType').value='';document.getElementById('finMinAmount').value='';document.getElementById('finMaxAmount').value='';
+  document.querySelectorAll('#finQuickDates .quick-date-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('#finQuickDates .quick-date-btn').forEach(b=>{if(b.textContent==='Dhammaan')b.classList.add('active');});filterTransactions();
+}
+
+function updateQueueFilterTags(){
+  const tags=[];const from=document.getElementById('queueFromDate').value,to=document.getElementById('queueToDate').value,st=document.getElementById('queueFilterStatus').value,g=document.getElementById('queueFilterGender').value;
+  if(from)tags.push({label:'From: '+formatDate(from),clear:()=>{document.getElementById('queueFromDate').value='';renderQueue();}});
+  if(to)tags.push({label:'To: '+formatDate(to),clear:()=>{document.getElementById('queueToDate').value='';renderQueue();}});
+  if(st)tags.push({label:'Status: '+(st==='paid'?'Paid':'Free'),clear:()=>{document.getElementById('queueFilterStatus').value='';renderQueue();}});
+  if(g)tags.push({label:'Gender: '+(g==='male'?'Lab':'Dhedig'),clear:()=>{document.getElementById('queueFilterGender').value='';renderQueue();}});
+  document.getElementById('queueActiveFilters').innerHTML=tags.map((t,i)=>`<span class="active-filter-tag">${t.label}<span class="remove" onclick="clearQueueTag(${i})">×</span></span>`).join('');
+  window._queueTagClearFns=tags.map(t=>t.clear);
+}
+function clearQueueTag(i){if(window._queueTagClearFns&&window._queueTagClearFns[i])window._queueTagClearFns[i]();}
+function updateListFilterTags(){
+  const tags=[];const s=document.getElementById('search').value,from=document.getElementById('listFromDate').value,to=document.getElementById('listToDate').value,st=document.getElementById('filterStatus').value,g=document.getElementById('listFilterGender').value,amin=document.getElementById('listAgeMin').value,amax=document.getElementById('listAgeMax').value;
+  if(s)tags.push({label:'Search: '+s,clear:()=>{document.getElementById('search').value='';filterList();}});
+  if(from)tags.push({label:'From: '+formatDate(from),clear:()=>{document.getElementById('listFromDate').value='';filterList();}});
+  if(to)tags.push({label:'To: '+formatDate(to),clear:()=>{document.getElementById('listToDate').value='';filterList();}});
+  if(st)tags.push({label:'Status: '+(st==='paid'?'Paid':'Free'),clear:()=>{document.getElementById('filterStatus').value='';filterList();}});
+  if(g)tags.push({label:'Gender: '+(g==='male'?'Lab':'Dhedig'),clear:()=>{document.getElementById('listFilterGender').value='';filterList();}});
+  if(amin)tags.push({label:'Age≥'+amin,clear:()=>{document.getElementById('listAgeMin').value='';filterList();}});
+  if(amax)tags.push({label:'Age≤'+amax,clear:()=>{document.getElementById('listAgeMax').value='';filterList();}});
+  document.getElementById('listActiveFilters').innerHTML=tags.map((t,i)=>`<span class="active-filter-tag">${t.label}<span class="remove" onclick="clearListTag(${i})">×</span></span>`).join('');
+  window._listTagClearFns=tags.map(t=>t.clear);
+}
+function clearListTag(i){if(window._listTagClearFns&&window._listTagClearFns[i])window._listTagClearFns[i]();}
+function updateFinFilterTags(){
+  const tags=[];const s=document.getElementById('finSearch').value,from=document.getElementById('finFromDate').value,to=document.getElementById('finToDate').value,tp=document.getElementById('finFilterType').value,mn=document.getElementById('finMinAmount').value,mx=document.getElementById('finMaxAmount').value;
+  if(s)tags.push({label:'Search: '+s,clear:()=>{document.getElementById('finSearch').value='';filterTransactions();}});
+  if(from)tags.push({label:'From: '+formatDate(from),clear:()=>{document.getElementById('finFromDate').value='';filterTransactions();}});
+  if(to)tags.push({label:'To: '+formatDate(to),clear:()=>{document.getElementById('finToDate').value='';filterTransactions();}});
+  if(tp)tags.push({label:'Type: '+(tp==='in'?'Income':'Expense'),clear:()=>{document.getElementById('finFilterType').value='';filterTransactions();}});
+  if(mn)tags.push({label:'Min: $'+mn,clear:()=>{document.getElementById('finMinAmount').value='';filterTransactions();}});
+  if(mx)tags.push({label:'Max: $'+mx,clear:()=>{document.getElementById('finMaxAmount').value='';filterTransactions();}});
+  document.getElementById('finActiveFilters').innerHTML=tags.map((t,i)=>`<span class="active-filter-tag">${t.label}<span class="remove" onclick="clearFinTag(${i})">×</span></span>`).join('');
+  window._finTagClearFns=tags.map(t=>t.clear);
+}
+function clearFinTag(i){if(window._finTagClearFns&&window._finTagClearFns[i])window._finTagClearFns[i]();}
+
+// ============ PDF DOC WITH ORIENTATION ============
+
+function pdfDoc(orientation='portrait'){
+  const f=config.pdf_size==='a5'?'a5':(config.pdf_size==='letter'?'letter':'a4');
+  return new jsPDF({format:f, unit:'mm', orientation: orientation});
+}
+function pdfW(doc){return doc.internal.pageSize.getWidth();}
+function pdfH(doc){return doc.internal.pageSize.getHeight();}
+function drawLine(doc, x1, y1, x2, y2, color, width){doc.setDrawColor(color[0],color[1],color[2]);doc.setLineWidth(width||0.3);doc.line(x1,y1,x2,y2);}
+
+function pdfHeader(doc, subtitle){
+  const pw=pdfW(doc), rgb=hexToRgb(config.pdf_color), tpl=config.pdf_template;
+  const fh=config.font_header, fb=config.font_body;
+  const margin=14; let y=0;
+  const lightBg=lightenColor(rgb,0.92);
+
+  if(tpl==='modern'){
+    doc.setFillColor(rgb[0],rgb[1],rgb[2]);doc.rect(0,0,pw,32,'F');
+    doc.setFillColor(255,255,255);doc.setGState(new doc.GState({opacity:0.05}));doc.rect(0,0,pw,14,'F');doc.setGState(new doc.GState({opacity:1}));
+    const accentRgb=lightenColor(rgb,0.3);doc.setFillColor(accentRgb[0],accentRgb[1],accentRgb[2]);doc.rect(0,32,pw,1,'F');
+    y=7;
+    if(config.pdf_show_logo && logo){try{doc.addImage(logo,'PNG',margin,y-2,8,8);doc.setFontSize(fh+1).setFont(undefined,'bold').setTextColor(255,255,255);doc.text(stripEmojis(config.header_line1),margin+11,y+2);if(config.header_line2){doc.setFontSize(fb-1).setFont(undefined,'normal').setTextColor(230,230,230);doc.text(stripEmojis(config.header_line2),margin+11,y+6);}}catch(e){doc.setFontSize(fh+1).setFont(undefined,'bold').setTextColor(255,255,255);doc.text(stripEmojis(config.header_line1),margin,y+3);}}
+    else{doc.setFontSize(fh+1).setFont(undefined,'bold').setTextColor(255,255,255);doc.text(stripEmojis(config.header_line1),margin,y+3);if(config.header_line2){doc.setFontSize(fb-1).setFont(undefined,'normal').setTextColor(230,230,230);doc.text(stripEmojis(config.header_line2),margin,y+7);}}
+    if(config.header_line3){doc.setFontSize(fb-2).setFont(undefined,'normal').setTextColor(210,210,210);doc.text(stripEmojis(config.header_line3),pw-margin,y+2,{align:'right'});}
+    if(config.header_line4){doc.setFontSize(fb-2).setTextColor(200,200,200);doc.text(stripEmojis(config.header_line4),pw-margin,y+6,{align:'right'});}
+    y=36;
+  } else if(tpl==='minimal'){
+    y=10;
+    if(config.pdf_show_logo&&logo){try{doc.addImage(logo,'PNG',margin,y-2,7,7);doc.setFontSize(fh).setFont(undefined,'bold').setTextColor(30,30,30);doc.text(stripEmojis(config.header_line1),margin+10,y+2);if(config.header_line2){doc.setFontSize(fb-1).setFont(undefined,'normal').setTextColor(120,120,120);doc.text(stripEmojis(config.header_line2),margin+10,y+6);}}catch(e){doc.setFontSize(fh).setFont(undefined,'bold').setTextColor(30,30,30);doc.text(stripEmojis(config.header_line1),margin,y+2);}}
+    else{doc.setFontSize(fh).setFont(undefined,'bold').setTextColor(30,30,30);doc.text(stripEmojis(config.header_line1),margin,y+2);if(config.header_line2){doc.setFontSize(fb-1).setFont(undefined,'normal').setTextColor(120,120,120);doc.text(stripEmojis(config.header_line2),margin,y+6);}}
+    if(config.header_line3){doc.setFontSize(fb-2).setTextColor(150,150,150);doc.text(stripEmojis(config.header_line3),pw-margin,y+2,{align:'right'});}
+    if(config.header_line4){doc.setFontSize(fb-2).setTextColor(150,150,150);doc.text(stripEmojis(config.header_line4),pw-margin,y+6,{align:'right'});}
+    y+=12;drawLine(doc,margin,y,pw-margin,y,[220,220,220],0.4);y+=4;
+  } else {
+    doc.setFillColor(rgb[0],rgb[1],rgb[2]);doc.rect(0,0,pw,30,'F');
+    const accentLight=lightenColor(rgb,0.4);doc.setFillColor(accentLight[0],accentLight[1],accentLight[2]);doc.rect(0,30,pw,0.8,'F');
+    y=7;
+    if(config.pdf_show_logo&&logo){try{doc.addImage(logo,'PNG',margin,y-2,8,8);doc.setFontSize(fh+1).setFont(undefined,'bold').setTextColor(255,255,255);doc.text(stripEmojis(config.header_line1),margin+11,y+2);if(config.header_line2){doc.setFontSize(fb-1).setFont(undefined,'normal').setTextColor(220,220,220);doc.text(stripEmojis(config.header_line2),margin+11,y+6);}}catch(e){doc.setFontSize(fh+1).setFont(undefined,'bold').setTextColor(255,255,255);doc.text(stripEmojis(config.header_line1),margin,y+3);}}
+    else{doc.setFontSize(fh+1).setFont(undefined,'bold').setTextColor(255,255,255);doc.text(stripEmojis(config.header_line1),margin,y+3);if(config.header_line2){doc.setFontSize(fb-1).setFont(undefined,'normal').setTextColor(220,220,220);doc.text(stripEmojis(config.header_line2),margin,y+7);}}
+    if(config.header_line3){doc.setFontSize(fb-2).setFont(undefined,'normal').setTextColor(200,200,200);doc.text(stripEmojis(config.header_line3),pw-margin,y+2,{align:'right'});}
+    if(config.header_line4){doc.setFontSize(fb-2).setTextColor(190,190,190);doc.text(stripEmojis(config.header_line4),pw-margin,y+6,{align:'right'});}
+    y=34;
+  }
+  doc.setFontSize(fh-1).setFont(undefined,'bold').setTextColor(rgb[0],rgb[1],rgb[2]);doc.text(stripEmojis(subtitle),margin,y);y+=5;
+  if(config.pdf_show_date){doc.setFontSize(fb-2).setFont(undefined,'normal').setTextColor(140,140,140);doc.text('Generated: '+formatDate(today())+'  |  By: '+(currentUser?currentUser.username:'-'),pw-margin,y-4,{align:'right'});}
+  drawLine(doc,margin,y,pw-margin,y,lightenColor(rgb,0.7),0.3);y+=4;
+  return y;
+}
+function pdfFooter(doc){
+  const pw=pdfW(doc),ph=pdfH(doc),tpl=config.pdf_template,rgb=hexToRgb(config.pdf_color),fb=config.font_body,fs=fb-3,margin=14;let fy=ph-16;
+  if(tpl==='modern'){doc.setFillColor(rgb[0],rgb[1],rgb[2]);doc.rect(0,ph-6,pw,6,'F');fy=ph-9;}
+  else if(tpl==='classic'){drawLine(doc,margin,fy-2,pw-margin,fy-2,rgb,0.4);}
+  else{drawLine(doc,margin+10,fy-2,pw-margin-10,fy-2,[210,210,210],0.3);}
+  doc.setFontSize(fs).setFont(undefined,'normal').setTextColor(140,140,140);const cx=pw/2;
+  if(config.footer_line1){doc.text(stripEmojis(config.footer_line1),cx,fy,{align:'center'});fy+=3;}
+  if(config.footer_line2){doc.text(stripEmojis(config.footer_line2),cx,fy,{align:'center'});fy+=3;}
+  if(config.footer_line3){doc.text(stripEmojis(config.footer_line3),cx,fy,{align:'center'});}
+  const pageCount=doc.internal.getNumberOfPages();for(let i=1;i<=pageCount;i++){doc.setPage(i);doc.setFontSize(fs-1).setTextColor(170,170,170);doc.text('Page '+i+' of '+pageCount,pw-margin,ph-4,{align:'right'});}
+}
+function pdfSummaryBox(doc, y, items){
+  if(!config.pdf_show_summary)return y;
+  const pw=pdfW(doc),margin=14,rgb=hexToRgb(config.pdf_color),fb=config.font_body,boxW=pw-margin*2,boxH=14,boxX=margin;
+  const bgColor=lightenColor(rgb,0.93);doc.setFillColor(bgColor[0],bgColor[1],bgColor[2]);doc.roundedRect(boxX,y,boxW,boxH,2,2,'F');
+  const borderColor=lightenColor(rgb,0.7);doc.setDrawColor(borderColor[0],borderColor[1],borderColor[2]);doc.setLineWidth(0.3);doc.roundedRect(boxX,y,boxW,boxH,2,2,'S');
+  const cols=items.length,colW=boxW/cols;
+  for(let i=0;i<cols;i++){const colX=boxX+colW*i,colCx=colX+colW/2;
+    if(i>0){doc.setDrawColor(borderColor[0],borderColor[1],borderColor[2]);doc.setLineWidth(0.2);doc.line(colX,y+2,colX,y+boxH-2);}
+    doc.setFont(undefined,'normal').setTextColor(130,130,130).setFontSize(fb-2);doc.text(stripEmojis(items[i].label),colCx,y+5,{align:'center'});
+    const vc=items[i].color||[40,40,40];doc.setFont(undefined,'bold').setTextColor(vc[0],vc[1],vc[2]).setFontSize(fb+1);doc.text(stripEmojis(items[i].value),colCx,y+11,{align:'center'});}
+  return y+boxH+5;
+}
+function pdfTableOpts(startY){
+  const tRgb=hexToRgb(config.pdf_table_color),fb=config.font_body;let theme='striped';
+  if(config.pdf_border==='grid')theme='grid';if(config.pdf_border==='none')theme='plain';
+  return{startY,theme,styles:{fontSize:fb-1,cellPadding:{top:2.5,right:3,bottom:2.5,left:3},lineColor:[220,220,220],lineWidth:0.2,textColor:[50,50,50],overflow:'linebreak',valign:'middle'},headStyles:{fillColor:tRgb,textColor:[255,255,255],fontSize:fb-1,fontStyle:'bold',halign:'center',cellPadding:{top:3,right:3,bottom:3,left:3},lineWidth:0},alternateRowStyles:{fillColor:[250,251,252]},margin:{left:14,right:14},tableLineColor:[220,220,220],tableLineWidth:0.2,showHead:'everyPage'};
+}
+
+// ============ PDF PREVIEW MODAL ============
+
+function openPdfPreviewModal(type){
+  pendingPdfType = type;
+  pendingPdfOrientation = 'portrait';
+
+  const typeLabels = {queue:'Bukaanada Maanta', all:'Dhammaan Bukaanada', financial:'Financial Records'};
+  const typeLabel = typeLabels[type] || 'Report';
+
+  // Count records
+  let recordCount = 0;
+  if(type==='queue') recordCount = getFilteredQueueList().length;
+  else if(type==='all') recordCount = getFilteredListAll().length;
+  else if(type==='financial') recordCount = getFilteredFinList().length;
+
+  const modalContent = `
+    <h3 style="margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      PDF Preview & Download
+    </h3>
+    <p style="font-size:11px;color:#64748b;margin:0 0 16px;">Dooro orientation-ka ka hor inta aadan soo dejin</p>
+
+    <div class="pdf-info-bar">
+      <span><span class="info-dot" style="background:#8b5cf6;"></span>Report: <b>${typeLabel}</b></span>
+      <span><span class="info-dot" style="background:#0ea5e9;"></span>Records: <b>${recordCount}</b></span>
+      <span><span class="info-dot" style="background:#10b981;"></span>Page: <b>${(config.pdf_size||'A4').toUpperCase()}</b></span>
+      <span><span class="info-dot" style="background:#f59e0b;"></span>Template: <b>${(config.pdf_template||'classic').charAt(0).toUpperCase()+(config.pdf_template||'classic').slice(1)}</b></span>
+    </div>
+
+    <label style="font-size:11px;display:block;margin-bottom:8px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;">Orientation Dooro</label>
+    <div class="orientation-selector">
+      <div class="orientation-option active" id="orient_portrait" onclick="selectOrientation('portrait')">
+        <div class="orient-check">✓</div>
+        <div class="orient-icon" style="width:40px;height:52px;margin:0 auto 8px;">
+          <div style="padding:6px 4px;">
+            <div style="width:100%;height:3px;background:rgba(255,255,255,0.2);border-radius:2px;margin-bottom:3px;"></div>
+            <div style="width:80%;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;margin-bottom:2px;"></div>
+            <div style="width:100%;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;margin-bottom:2px;"></div>
+            <div style="width:60%;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;"></div>
+          </div>
+        </div>
+        <div class="orient-label">Portrait</div>
+        <div class="orient-desc">Heer dheer (↕)</div>
+      </div>
+      <div class="orientation-option" id="orient_landscape" onclick="selectOrientation('landscape')">
+        <div class="orient-check">✓</div>
+        <div class="orient-icon" style="width:56px;height:38px;margin:0 auto 8px;">
+          <div style="padding:4px 6px;">
+            <div style="width:100%;height:3px;background:rgba(255,255,255,0.2);border-radius:2px;margin-bottom:3px;"></div>
+            <div style="width:80%;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;margin-bottom:2px;"></div>
+            <div style="width:100%;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;margin-bottom:2px;"></div>
+            <div style="width:60%;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;"></div>
+          </div>
+        </div>
+        <div class="orient-label">Landscape</div>
+        <div class="orient-desc">Heer ballaaran (↔)</div>
+      </div>
+    </div>
+
+    <div id="pdfPreviewContainer" style="margin-bottom:14px;">
+      <label style="font-size:10px;display:block;margin-bottom:6px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;">Preview</label>
+      <iframe id="pdfPreviewFrame" class="pdf-preview-frame" src="about:blank"></iframe>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <button class="btn btn-purple" style="flex:1;padding:12px;font-size:13px;" onclick="refreshPdfPreview()">
+        <span style="margin-right:4px;">👁</span> Preview Cusub
+      </button>
+    </div>
+
+    <div class="pdf-preview-actions">
+      <button class="btn btn-outline" style="flex:1;padding:12px;" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-success" style="flex:1;padding:12px;font-size:14px;" onclick="downloadPdfFromPreview()">
+        <span style="margin-right:4px;">⬇</span> Download PDF
+      </button>
+    </div>
+  `;
+
+  openModal(modalContent);
+
+  // Auto preview
+  setTimeout(()=>{ refreshPdfPreview(); }, 300);
+}
+
+function selectOrientation(orient){
+  pendingPdfOrientation = orient;
+  document.querySelectorAll('.orientation-option').forEach(o=>o.classList.remove('active'));
+  const el = document.getElementById('orient_'+orient);
+  if(el) el.classList.add('active');
+  // Auto refresh preview
+  refreshPdfPreview();
+}
+
+function refreshPdfPreview(){
+  try{
+    const doc = buildPdfDocument(pendingPdfType, pendingPdfOrientation);
+    if(!doc) return;
+    const blob = doc.output('blob');
+    const url = URL.createObjectURL(blob);
+    const frame = document.getElementById('pdfPreviewFrame');
+    if(frame) frame.src = url;
+  }catch(e){
+    showToast('Preview error: '+e.message, false);
+  }
+}
+
+function downloadPdfFromPreview(){
+  try{
+    const doc = buildPdfDocument(pendingPdfType, pendingPdfOrientation);
+    if(!doc) return;
+    const names = {queue:'Patient_Billing_', all:'All_Patients_', financial:'Financial_Statement_'};
+    const orient = pendingPdfOrientation === 'landscape' ? '_landscape' : '_portrait';
+    doc.save((names[pendingPdfType]||'Report_')+today()+orient+'.pdf');
+    showToast('PDF waa la soo dejiyay!');
+    closeModal();
+  }catch(e){
+    showToast('Download error: '+e.message, false);
+  }
+}
+
+function buildPdfDocument(type, orientation){
+  if(type==='queue' || type==='all') return buildPatientPdf(type, orientation);
+  if(type==='financial') return buildFinancialPdf(orientation);
+  return null;
+}
+
+// ============ BUILD PATIENT PDF ============
+
+function getFilteredQueueList(){
+  const from=document.getElementById('queueFromDate')?.value||'', to=document.getElementById('queueToDate')?.value||'', st=document.getElementById('queueFilterStatus')?.value||'', g=document.getElementById('queueFilterGender')?.value||'';
+  return patients.filter(p=>(!from||p.date>=from)&&(!to||p.date<=to)&&(!st||p.status===st)&&(!g||p.gender===g));
+}
+function getFilteredListAll(){
+  const s=(document.getElementById('search')?.value||'').toLowerCase(), from=document.getElementById('listFromDate')?.value||'', to=document.getElementById('listToDate')?.value||'', st=document.getElementById('filterStatus')?.value||'', g=document.getElementById('listFilterGender')?.value||'', amin=parseInt(document.getElementById('listAgeMin')?.value)||0, amax=parseInt(document.getElementById('listAgeMax')?.value)||999;
+  return patients.filter(p=>(p.name.toLowerCase().includes(s)||p.phone.includes(s)||p.pid.includes(s))&&(!from||p.date>=from)&&(!to||p.date<=to)&&(!st||p.status===st)&&(!g||p.gender===g)&&((p.age||0)>=amin)&&((p.age||0)<=amax));
+}
+function getFilteredFinList(){
+  const s=(document.getElementById('finSearch')?.value||'').toLowerCase(), from=document.getElementById('finFromDate')?.value||'', to=document.getElementById('finToDate')?.value||'', tp=document.getElementById('finFilterType')?.value||'', mn=parseFloat(document.getElementById('finMinAmount')?.value)||0, mx=parseFloat(document.getElementById('finMaxAmount')?.value)||Infinity;
+  return transactions.filter(t=>{const amt=Math.max(t.amountIn||0,t.amountOut||0);return(t.name.toLowerCase().includes(s)||String(t.id).includes(s)||(t.account&&t.account.toLowerCase().includes(s)))&&(!from||t.date>=from)&&(!to||t.date<=to)&&(!tp||t.type===tp)&&amt>=mn&&amt<=mx;});
+}
+
+function buildPatientPdf(mode, orientation){
+  let list, subtitle;
+  if(mode==='queue'){
+    list=getFilteredQueueList();
+    const from=document.getElementById('queueFromDate')?.value||'', to=document.getElementById('queueToDate')?.value||'';
+    let dateInfo='';
+    if(from&&to&&from===to)dateInfo=formatDate(from); else if(from||to)dateInfo=(from?formatDate(from):'Start')+' — '+(to?formatDate(to):'Present'); else dateInfo='All Dates';
+    subtitle='Patient Billing Statement  -  '+dateInfo;
+  } else {
+    list=getFilteredListAll().reverse();
+    const from=document.getElementById('listFromDate')?.value||'', to=document.getElementById('listToDate')?.value||'';
+    let dateInfo='';if(from||to)dateInfo='  |  '+(from?formatDate(from):'Start')+' — '+(to?formatDate(to):'Present');
+    subtitle='Complete Patient Report'+dateInfo;
+  }
+  if(!list.length){showToast('Ma jiraan xog',false);return null;}
+
+  const doc=pdfDoc(orientation);
+  let y=pdfHeader(doc, subtitle);
+
+  const totalFees=list.reduce((s,p)=>s+Math.max(0,(p.amount||0)-(p.disc||0)),0);
+  const paidC=list.filter(p=>p.status==='paid').length, freeC=list.filter(p=>p.status==='free').length;
+
+  y=pdfSummaryBox(doc,y,[
+    {label:'Total Patients',value:String(list.length),color:[50,50,50]},
+    {label:'Paid',value:String(paidC),color:[245,158,11]},
+    {label:'Free',value:String(freeC),color:[16,185,129]},
+    {label:'Revenue',value:'$'+formatMoney(totalFees),color:hexToRgb(config.pdf_color)}
+  ]);
+
+  const rows=list.map(p=>[String(p.no||'-'),p.pid,formatDate(p.date),stripEmojis(p.name),p.gender==='male'?'M':(p.gender==='female'?'F':'-'),p.phone||'-','$'+(p.amount||0).toFixed(2),(p.disc||0)>0?'-$'+(p.disc||0).toFixed(2):'$0.00','$'+Math.max(0,(p.amount||0)-(p.disc||0)).toFixed(2),p.status==='paid'?'PAID':'FREE']);
+
+  const opts=pdfTableOpts(y);
+  doc.autoTable({...opts,head:[['#','PID','Date','Patient Name','G','Phone','Fees','Disc.','Total','Status']],body:rows,
+    columnStyles:{0:{halign:'center',cellWidth:8,fontStyle:'bold'},1:{halign:'center',cellWidth:13,font:'courier'},2:{halign:'center',cellWidth:19},3:{halign:'left',cellWidth:'auto',fontStyle:'bold'},4:{halign:'center',cellWidth:8},5:{halign:'center',cellWidth:22},6:{halign:'right',cellWidth:17},7:{halign:'right',cellWidth:17},8:{halign:'right',cellWidth:18,fontStyle:'bold'},9:{halign:'center',cellWidth:14}},
+    didParseCell:function(data){if(data.section==='body'&&data.column.index===9){const v=data.cell.raw;if(v==='PAID'){data.cell.styles.textColor=[180,120,0];data.cell.styles.fontStyle='bold';}else{data.cell.styles.textColor=[16,185,129];data.cell.styles.fontStyle='bold';}}if(data.section==='body'&&data.column.index===8){data.cell.styles.textColor=[30,30,30];}if(data.section==='body'&&data.column.index===7){const v=data.cell.raw;if(v&&v.startsWith('-'))data.cell.styles.textColor=[200,50,50];}}
+  });
+
+  const finalY=doc.lastAutoTable.finalY+3, margin=14, summaryRowW=pdfW(doc)-margin*2;
+  doc.setFillColor(245,245,248);doc.roundedRect(margin,finalY,summaryRowW,8,1.5,1.5,'F');doc.setDrawColor(200,200,200);doc.setLineWidth(0.2);doc.roundedRect(margin,finalY,summaryRowW,8,1.5,1.5,'S');
+  doc.setFontSize(config.font_body).setFont(undefined,'bold').setTextColor(80,80,80);doc.text('GRAND TOTAL:',margin+4,finalY+5.5);
+  doc.setTextColor(30,30,30).setFontSize(config.font_body+1);doc.text('$'+formatMoney(totalFees),pdfW(doc)-margin-4,finalY+5.5,{align:'right'});
+  doc.setFont(undefined,'normal').setFontSize(config.font_body-1).setTextColor(120,120,120);doc.text(list.length+' patients  |  '+paidC+' paid  |  '+freeC+' free',margin+50,finalY+5.5);
+  pdfFooter(doc);
+  return doc;
+}
+
+// ============ BUILD FINANCIAL PDF ============
+
+function buildFinancialPdf(orientation){
+  let list=getFilteredFinList();
+  if(!list.length){showToast('Ma jiraan xog',false);return null;}
+  const from=document.getElementById('finFromDate')?.value||'', to=document.getElementById('finToDate')?.value||'';
+  const periodStr=(from?formatDate(from):'Start')+' — '+(to?formatDate(to):'Present');
+  const doc=pdfDoc(orientation);
+  let y=pdfHeader(doc,'Financial Statement  |  '+periodStr);
+  const totalIn=list.reduce((s,t)=>s+(t.amountIn||0),0), totalOut=list.reduce((s,t)=>s+(t.amountOut||0),0), net=totalIn-totalOut;
+  y=pdfSummaryBox(doc,y,[
+    {label:'Transactions',value:String(list.length),color:[50,50,50]},
+    {label:'Total Income',value:'$'+formatMoney(totalIn),color:[16,185,129]},
+    {label:'Total Expense',value:'$'+formatMoney(totalOut),color:[239,68,68]},
+    {label:'Net Balance',value:'$'+formatMoney(net),color:net>=0?[16,185,129]:[239,68,68]}
+  ]);
+  const rows=list.map(t=>['#'+t.id,formatDate(t.date),stripEmojis(t.name),stripEmojis(t.account||'-'),t.amountIn>0?'+$'+formatMoney(t.amountIn):'—',t.amountOut>0?'-$'+formatMoney(t.amountOut):'—','$'+formatMoney(t.balance),stripEmojis(t.details||'-')]);
+  const opts=pdfTableOpts(y);
+  doc.autoTable({...opts,head:[['ID','Date','Name','Account','Income','Expense','Balance','Details']],body:rows,
+    columnStyles:{0:{halign:'center',cellWidth:12,fontStyle:'bold',font:'courier'},1:{halign:'center',cellWidth:20},2:{halign:'left',cellWidth:'auto',fontStyle:'bold'},3:{halign:'center',cellWidth:24},4:{halign:'right',cellWidth:22},5:{halign:'right',cellWidth:22},6:{halign:'right',cellWidth:22,fontStyle:'bold'},7:{halign:'left',cellWidth:32}},
+    didParseCell:function(data){if(data.section==='body'){if(data.column.index===4){const v=data.cell.raw;if(v&&v.startsWith('+')){data.cell.styles.textColor=[16,160,100];data.cell.styles.fontStyle='bold';}else{data.cell.styles.textColor=[180,180,180];}}if(data.column.index===5){const v=data.cell.raw;if(v&&v.startsWith('-')){data.cell.styles.textColor=[220,50,50];data.cell.styles.fontStyle='bold';}else{data.cell.styles.textColor=[180,180,180];}}if(data.column.index===6){const v=data.cell.raw;if(v){const n=parseFloat(v.replace(/[$,]/g,''));data.cell.styles.textColor=n>=0?[16,160,100]:[220,50,50];}}}}
+  });
+  const finalY=doc.lastAutoTable.finalY+3,margin=14,pw=pdfW(doc),summaryW=pw-margin*2,colW=summaryW/3,boxH=12;
+
+  doc.setFillColor(240,255,245);doc.roundedRect(margin,finalY,colW-2,boxH,1.5,1.5,'F');doc.setDrawColor(180,230,200);doc.setLineWidth(0.2);doc.roundedRect(margin,finalY,colW-2,boxH,1.5,1.5,'S');
+  doc.setFontSize(config.font_body-2).setFont(undefined,'normal').setTextColor(100,100,100);doc.text('TOTAL INCOME',margin+(colW-2)/2,finalY+4,{align:'center'});
+  doc.setFontSize(config.font_body+1).setFont(undefined,'bold').setTextColor(16,160,100);doc.text('+$'+formatMoney(totalIn),margin+(colW-2)/2,finalY+9.5,{align:'center'});
+
+  const expX=margin+colW;
+  doc.setFillColor(255,242,242);doc.roundedRect(expX,finalY,colW-2,boxH,1.5,1.5,'F');doc.setDrawColor(230,180,180);doc.setLineWidth(0.2);doc.roundedRect(expX,finalY,colW-2,boxH,1.5,1.5,'S');
+  doc.setFontSize(config.font_body-2).setFont(undefined,'normal').setTextColor(100,100,100);doc.text('TOTAL EXPENSE',expX+(colW-2)/2,finalY+4,{align:'center'});
+  doc.setFontSize(config.font_body+1).setFont(undefined,'bold').setTextColor(220,50,50);doc.text('-$'+formatMoney(totalOut),expX+(colW-2)/2,finalY+9.5,{align:'center'});
+
+  const balX=margin+colW*2;const bc=net>=0?[240,255,245]:[255,242,242],bb=net>=0?[180,230,200]:[230,180,180],bt=net>=0?[16,160,100]:[220,50,50];
+  doc.setFillColor(bc[0],bc[1],bc[2]);doc.roundedRect(balX,finalY,colW-2,boxH,1.5,1.5,'F');doc.setDrawColor(bb[0],bb[1],bb[2]);doc.setLineWidth(0.3);doc.roundedRect(balX,finalY,colW-2,boxH,1.5,1.5,'S');
+  doc.setFontSize(config.font_body-2).setFont(undefined,'normal').setTextColor(100,100,100);doc.text('NET BALANCE',balX+(colW-2)/2,finalY+4,{align:'center'});
+  doc.setFontSize(config.font_body+2).setFont(undefined,'bold').setTextColor(bt[0],bt[1],bt[2]);doc.text('$'+formatMoney(net),balX+(colW-2)/2,finalY+9.5,{align:'center'});
+
+  pdfFooter(doc);
+  return doc;
+}
+
+// ============ RECEIPT PRINT ============
+
+function openPrintPreview(html,title='Preview'){
+  const w=window.open('','','width=420,height=600');if(!w){showToast('Allow popups',false);return;}
+  w.document.open();w.document.write(`<html><head><meta charset="UTF-8"><title>${title}</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;}.bar{position:sticky;top:0;display:flex;gap:8px;justify-content:flex-end;padding:8px;background:#0f172a;}.bar button{cursor:pointer;border:0;border-radius:6px;padding:8px 12px;font-weight:700;font-size:12px;color:#fff}.print{background:#0ea5e9}.close{background:#ef4444}.page{padding:8px;display:flex;justify-content:center;}.sheet{background:#fff;color:#000;width:280px;max-width:100%;padding:8px;border-radius:6px;box-shadow:0 4px 15px rgba(0,0,0,.15);font-size:11px;line-height:1.3}@media print{.bar{display:none!important;}body{background:#fff;}.page{padding:0}.sheet{box-shadow:none;border-radius:0;width:72mm;padding:4px}}</style></head><body><div class="bar"><button class="close" onclick="window.close()">Close</button><button class="print" onclick="window.print()">Print</button></div><div class="page"><div class="sheet">${html}</div></div></body></html>`);w.document.close();
+}
+
+function printPatientReceipt(i){
+  const p=patients[i];if(!p)return;const final=Math.max(0,(p.amount||0)-(p.disc||0));const gl=p.gender==='male'?'M':(p.gender==='female'?'F':'-');
+  const li=logo?`<img src="${logo}" style="width:28px;height:28px;object-fit:contain;border-radius:3px;">`:'';const ac=config.pdf_color;const fs=config.font_body;
+  const rr=(k,v,vs='')=>`<div style="display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dotted #ddd;font-size:${fs-1}pt;"><span style="color:#666;">${k}</span><b style="${vs}">${v}</b></div>`;
+  const content=`<div style="display:flex;align-items:center;gap:6px;border-bottom:1.5px solid ${ac};padding-bottom:4px;margin-bottom:4px;">${li}<div style="flex:1;"><div style="font-weight:900;font-size:${fs}pt;color:${ac};line-height:1.1">${stripEmojis(config.header_line1)}</div>${config.header_line2?`<div style="font-size:${fs-2}pt;color:#666">${stripEmojis(config.header_line2)}</div>`:''}</div><div style="text-align:right;">${config.header_line3?`<div style="font-size:${fs-3}pt;color:#888">${stripEmojis(config.header_line3)}</div>`:''}${config.header_line4?`<div style="font-size:${fs-3}pt;color:#888">${stripEmojis(config.header_line4)}</div>`:''}</div></div><div style="text-align:center;margin:4px 0;"><div style="font-size:6pt;color:#999;letter-spacing:1px;text-transform:uppercase;">Numberka</div><div style="display:inline-block;border:1.5px solid ${ac};padding:3px 14px;font-size:16pt;font-weight:900;color:${ac};margin-top:2px;border-radius:3px;">${p.no||'-'}</div></div>${rr('PID',p.pid)}${rr('Name',stripEmojis(p.name))}${rr('Gender',gl)}${rr('Age',p.age||'-')}${rr('Phone',p.phone)}${rr('Date',formatDate(p.date))}${rr('Time',p.time||'-')}<hr style="margin:4px 0;border-style:dashed;border-color:#ccc;">${rr('Fees','$'+(p.amount||0).toFixed(2))}${(p.disc||0)>0?rr('Discount','-$'+(p.disc||0).toFixed(2),'color:#b91c1c;'):''}<div style="display:flex;justify-content:space-between;padding:4px 0;border-top:1.5px solid ${ac};margin-top:3px;font-size:${fs+1}pt;font-weight:900;color:${ac};"><span>TOTAL</span><span>$${final.toFixed(2)}</span></div><div style="text-align:center;margin-top:4px;padding:3px;font-weight:900;border:1px solid;border-radius:3px;color:${p.status==='paid'?'#b45309':'#059669'};background:${p.status==='paid'?'#fffbeb':'#ecfdf5'};font-size:${fs-1}pt;">${p.status==='paid'?'PAID':'FREE'}</div><div style="text-align:center;margin-top:6px;padding-top:4px;border-top:1px dashed #bbb;font-size:${fs-3}pt;color:#999;line-height:1.4;">${config.footer_line1?`<div>${stripEmojis(config.footer_line1)}</div>`:''}${config.footer_line2?`<div>${stripEmojis(config.footer_line2)}</div>`:''}${config.footer_line3?`<div>${stripEmojis(config.footer_line3)}</div>`:''}<div style="margin-top:2px;color:#bbb;">${formatDate(today())} | ${currentUser?currentUser.username:'-'}</div></div>`;
+  openPrintPreview(content,'Receipt - '+p.pid);
+}
+
+function printSingleTransaction(i){
+  const tr=transactions[i];if(!tr)return;const tl=tr.amountIn>0?'INCOME':'EXPENSE';const tc=tr.amountIn>0?'#059669':'#b91c1c';const at=tr.amountIn>0?'+$'+tr.amountIn.toFixed(2):'-$'+tr.amountOut.toFixed(2);
+  const li=logo?`<img src="${logo}" style="width:28px;height:28px;object-fit:contain;border-radius:3px;">`:'';const ac=config.pdf_color;const fs=config.font_body;
+  const rr=(k,v)=>`<div style="display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dotted #ddd;font-size:${fs-1}pt;"><span style="color:#666;">${k}</span><b>${v}</b></div>`;
+  const content=`<div style="display:flex;align-items:center;gap:6px;border-bottom:1.5px solid ${ac};padding-bottom:4px;margin-bottom:4px;">${li}<div style="flex:1;"><div style="font-weight:900;font-size:${fs}pt;color:${ac};line-height:1.1">${stripEmojis(config.header_line1)}</div>${config.header_line2?`<div style="font-size:${fs-2}pt;color:#666">${stripEmojis(config.header_line2)}</div>`:''}</div></div><div style="text-align:center;font-size:6pt;color:#999;letter-spacing:1px;margin:2px 0;text-transform:uppercase;">Financial Receipt</div><div style="text-align:center;margin:4px 0;"><div style="font-size:6pt;color:#999;letter-spacing:1px;">TRANSACTION ID</div><div style="display:inline-block;border:1.5px solid ${ac};padding:3px 12px;font-size:14pt;font-weight:900;font-family:monospace;color:${ac};margin-top:2px;border-radius:3px;">#${tr.id}</div></div>${rr('Date',formatDate(tr.date))}${rr('Time',tr.time||'-')}${rr('Name',stripEmojis(tr.name))}${rr('Account',stripEmojis(tr.account||'-'))}${rr('Type',`<span style="color:${tc};font-weight:900">${tl}</span>`)}<div style="margin:6px 0;text-align:center;font-size:${fs+3}pt;font-weight:900;color:${tc};padding:5px 0;border-top:1.5px solid ${ac};border-bottom:1.5px solid ${ac};">${at}</div><div style="text-align:center;padding:3px;background:#f8fafc;border-radius:3px;margin:3px 0;border:1px solid #e2e8f0;font-size:${fs-1}pt;"><b>Balance: $${Number(tr.balance||0).toFixed(2)}</b></div>${tr.details?`<div style="margin-top:4px;padding:4px;background:#f8fafc;border-radius:3px;border:1px solid #e2e8f0;"><div style="font-size:6pt;color:#999;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">Details</div><div style="font-size:${fs-1}pt;">${stripEmojis(tr.details)}</div></div>`:''}<div style="text-align:center;margin-top:6px;padding-top:4px;border-top:1px dashed #bbb;font-size:${fs-3}pt;color:#999;line-height:1.4;">${config.footer_line1?`<div>${stripEmojis(config.footer_line1)}</div>`:''}${config.footer_line2?`<div>${stripEmojis(config.footer_line2)}</div>`:''}${config.footer_line3?`<div>${stripEmojis(config.footer_line3)}</div>`:''}<div style="margin-top:2px;color:#bbb;">${formatDate(today())} | ${currentUser?currentUser.username:'-'}</div></div>`;
+  openPrintPreview(content,'Transaction #'+tr.id);
+}
+
+// ============ CLOCK ============
+function updateClock(){const n=new Date();const t=n.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});const d=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});const e=document.getElementById('currentDateTime');if(e)e.textContent=d+' '+t;}
+setInterval(updateClock,1000);updateClock();
+
+// ============ GENDER ============
+function selectGender(g){selectedGender=g;document.getElementById('genderMale').className='gender-option'+(g==='male'?' active-male':'');document.getElementById('genderFemale').className='gender-option'+(g==='female'?' active-female':'');}
+function updateAddTotal(){const f=parseFloat(document.getElementById('addFees').value)||0;const d=parseFloat(document.getElementById('addDisc').value)||0;document.getElementById('addTotal').textContent='$'+Math.max(0,f-d).toFixed(2);}
+
+// ============ NAVIGATION ============
+function updateNav(){
+  const nav=document.getElementById('mainNav');let h='';
+  if(currentUser&&currentUser.role==='financial'){h+=`<button class="nav-btn teal active" data-tab="financial" onclick="showTab('financial',this)">Financial</button>`;nav.innerHTML=h;return;}
+  h+=`<button class="nav-btn red active" data-tab="queue" onclick="showTab('queue',this)">Maanta</button>`;
+  h+=`<button class="nav-btn" data-tab="list" onclick="showTab('list',this)">Dhammaan</button>`;
+  h+=`<button class="nav-btn green" data-tab="add" onclick="showTab('add',this)">Cusub</button>`;
+  if(currentUser&&currentUser.role==='admin'){h+=`<button class="nav-btn teal" data-tab="financial" onclick="showTab('financial',this)">Financial</button>`;h+=`<button class="nav-btn" data-tab="admin" onclick="showTab('admin',this)">Admin</button>`;}
+  nav.innerHTML=h;
+}
+function showTab(tab,btn){
+  document.querySelectorAll('[id^="tab-"]').forEach(t=>t.style.display='none');const el=document.getElementById('tab-'+tab);if(el)el.style.display='block';
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');
+  if(tab==='queue')renderQueue();if(tab==='list')filterList();if(tab==='financial'){filterTransactions();updateFinStats();}if(tab==='admin'){refreshUsers();loadPdfSettingsToUI();}if(tab==='add')updateStats();
+}
+
+// ============ LOGIN ============
+function switchTab(type){document.querySelectorAll('.login-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.login-form').forEach(f=>f.classList.remove('active'));document.querySelector('.login-tab.'+type).classList.add('active');document.getElementById(type+'Form').classList.add('active');}
+function loginUser(){const u=document.getElementById('userUser').value.trim(),p=document.getElementById('userPass').value.trim();if(!u||!p){showToast('Username & Password required',false);return;}const user=users.find(x=>x.username===u&&x.password===p);if(user){currentUser={username:user.username,role:'user'};enterApp();showToast('Welcome, '+user.username+'!');}else showToast('Wrong credentials',false);}
+function loginAdmin(){const u=document.getElementById('adminUser').value.trim(),p=document.getElementById('adminPass').value.trim();if(!u||!p){showToast('Required',false);return;}const admin=admins.find(x=>x.username===u&&x.password===p);if(admin){currentUser={username:admin.username,role:'admin'};enterApp();showToast('Welcome Admin!');}else showToast('Wrong credentials',false);}
+function loginFinancial(){const u=document.getElementById('finUser').value.trim(),p=document.getElementById('finPass').value.trim();if(!u||!p){showToast('Required',false);return;}const fin=financials.find(x=>x.username===u&&x.password===p);if(fin){currentUser={username:fin.username,role:'financial'};enterApp();showToast('Welcome!');}else showToast('Wrong credentials',false);}
+function enterApp(){
+  document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';
+  const rl={user:'User',admin:'Admin',financial:'Financial'};document.getElementById('roleDisplay').textContent=(rl[currentUser.role]||'User')+' - '+currentUser.username;
+  document.getElementById('topStats').style.display=(currentUser.role==='financial')?'none':'grid';
+  updateNav();loadAll();document.getElementById('queueFromDate').value=today();document.getElementById('queueToDate').value=today();
+  if(currentUser.role==='financial'){const b=document.querySelector('[data-tab="financial"]');if(b)showTab('financial',b);}else{const b=document.querySelector('[data-tab="queue"]');if(b)showTab('queue',b);}
+}
+function logout(){if(!confirm('Ma hubtaa?'))return;currentUser=null;document.getElementById('mainApp').style.display='none';document.getElementById('loginScreen').style.display='flex';document.querySelectorAll('input[type="password"]').forEach(i=>i.value='');showToast('Waa lagaa saaray');}
+
+// ============ USERS ============
+function loadUsers(){try{users=JSON.parse(localStorage.getItem('users')||'[]');}catch(e){users=[];}try{admins=JSON.parse(localStorage.getItem('admins')||'[]');}catch(e){admins=[];}try{financials=JSON.parse(localStorage.getItem('financials')||'[]');}catch(e){financials=[];}if(!admins.length)admins=[{id:1,username:'admin',password:'admin123',role:'admin'}];if(!users.length)users=[{id:2,username:'user',password:'user123',role:'user'}];if(!financials.length)financials=[{id:3,username:'fin',password:'fin123',role:'financial'}];saveUsers();}
+function saveUsers(){localStorage.setItem('users',JSON.stringify(users));localStorage.setItem('admins',JSON.stringify(admins));localStorage.setItem('financials',JSON.stringify(financials));}
+function refreshUsers(){
+  if(!currentUser||currentUser.role!=='admin')return;
+  const mp=p=>p.length>2?p[0]+'*'.repeat(p.length-2)+p[p.length-1]:'**';
+  document.getElementById('usersTable').innerHTML=users.map(u=>`<tr><td>${u.username}</td><td style="font-family:monospace;color:#64748b">${mp(u.password)}</td><td><span class="badge-role badge-user">USER</span></td><td><button class="btn-sm btn-sm-yellow" onclick="editUser(${u.id},'user')">Edit</button> <button class="btn-sm btn-sm-red" onclick="delUser(${u.id},'user')">Del</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty-state">No users</td></tr>';
+  document.getElementById('adminsTable').innerHTML=admins.map(a=>`<tr><td>${a.username}</td><td style="font-family:monospace;color:#64748b">${mp(a.password)}</td><td><span class="badge-role badge-admin">ADMIN</span></td><td><button class="btn-sm btn-sm-yellow" onclick="editUser(${a.id},'admin')">Edit</button>${admins.length>1?` <button class="btn-sm btn-sm-red" onclick="delUser(${a.id},'admin')">Del</button>`:''}</td></tr>`).join('')||'<tr><td colspan="4" class="empty-state">No admins</td></tr>';
+  document.getElementById('financialsTable').innerHTML=financials.map(f=>`<tr><td>${f.username}</td><td style="font-family:monospace;color:#64748b">${mp(f.password)}</td><td><span class="badge-role badge-financial">FINANCE</span></td><td><button class="btn-sm btn-sm-yellow" onclick="editUser(${f.id},'financial')">Edit</button> <button class="btn-sm btn-sm-red" onclick="delUser(${f.id},'financial')">Del</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty-state">No finance users</td></tr>';
+}
+function openModal(c,cls=''){closeModal();const m=document.createElement('div');m.className='modal-overlay';m.id='activeModal';m.onclick=function(e){if(e.target===m)closeModal();};m.innerHTML=`<div class="modal-box ${cls}">${c}</div>`;document.body.appendChild(m);}
+function closeModal(){const m=document.getElementById('activeModal');if(m)m.remove();}
+function showAddUser(role){const c={admin:'#ef4444',financial:'#14b8a6',user:'#10b981'};const l={admin:'Admin',financial:'Financial',user:'User'};openModal(`<h3 style="margin:0 0 14px;font-size:15px;">Add ${l[role]}</h3><input type="hidden" id="newRole" value="${role}"><label style="font-size:11px;">Username</label><input type="text" id="newUser" class="input" placeholder="Username"><label style="font-size:11px;">Password</label><input type="text" id="newPass" class="input" placeholder="Password" style="margin-bottom:14px;"><div style="display:flex;gap:10px;"><button class="btn btn-primary" style="flex:1" onclick="closeModal()">Cancel</button><button class="btn" style="flex:1;background:${c[role]};color:white;" onclick="saveNewUser()">Save</button></div>`);}
+function saveNewUser(){const r=document.getElementById('newRole').value,u=document.getElementById('newUser').value.trim(),p=document.getElementById('newPass').value.trim();if(!u||!p){showToast('Required',false);return;}if(u.length<3||p.length<4){showToast('Too short',false);return;}if([...admins,...users,...financials].find(x=>x.username.toLowerCase()===u.toLowerCase())){showToast('Exists',false);return;}const o={id:Date.now(),username:u,password:p,role:r};if(r==='admin')admins.push(o);else if(r==='financial')financials.push(o);else users.push(o);saveUsers();refreshUsers();closeModal();showToast('Added');}
+function editUser(id,role){const arr=role==='admin'?admins:(role==='financial'?financials:users);const u=arr.find(x=>x.id===id);if(!u)return;openModal(`<h3 style="margin:0 0 14px;font-size:15px;">Edit ${role}</h3><input type="hidden" id="editId" value="${id}"><input type="hidden" id="editRole" value="${role}"><label style="font-size:11px;">Username</label><input type="text" id="editUser" class="input" value="${u.username}"><label style="font-size:11px;">Password</label><input type="text" id="editPass" class="input" value="${u.password}" style="margin-bottom:14px;"><div style="display:flex;gap:10px;"><button class="btn btn-primary" style="flex:1" onclick="closeModal()">Cancel</button><button class="btn btn-primary" style="flex:1" onclick="saveEditUser()">Save</button></div>`);}
+function saveEditUser(){const id=parseInt(document.getElementById('editId').value),role=document.getElementById('editRole').value,u=document.getElementById('editUser').value.trim(),p=document.getElementById('editPass').value.trim();if(!u||!p){showToast('Required',false);return;}const arr=role==='admin'?admins:(role==='financial'?financials:users);const idx=arr.findIndex(x=>x.id===id);if(idx===-1)return;const all=[...admins,...users,...financials].filter(x=>!(x.id===id&&x.role===role));if(all.find(x=>x.username.toLowerCase()===u.toLowerCase())){showToast('Exists',false);return;}arr[idx]={...arr[idx],username:u,password:p};saveUsers();refreshUsers();closeModal();showToast('Updated');}
+function delUser(id,role){if(role==='admin'&&admins.length<=1){showToast('Need 1 admin',false);return;}if(!confirm('Sure?'))return;const arr=role==='admin'?admins:(role==='financial'?financials:users);const idx=arr.findIndex(x=>x.id===id);if(idx>-1)arr.splice(idx,1);saveUsers();refreshUsers();showToast('Deleted');}
+
+// ============ PATIENTS ============
+function loadPatients(){try{patients=JSON.parse(localStorage.getItem('patients')||'[]');if(patients.length)pid=Math.max(...patients.map(x=>parseInt(x.pid)||0))+1;else pid=1;}catch(e){patients=[];pid=1;}loadQueue();updateStats();renderQueue();filterList();}
+function savePatients(){localStorage.setItem('patients',JSON.stringify(patients));}
+function loadQueue(){try{queue=JSON.parse(localStorage.getItem('queue')||'{"date":"","no":0}');}catch(e){queue={date:'',no:0};}}
+function saveQueue(){localStorage.setItem('queue',JSON.stringify(queue));}
+function nextNo(){const td=today();if(queue.date!==td){queue.date=td;queue.no=0;}queue.no++;saveQueue();return queue.no;}
+function updateStats(){
+  if(currentUser&&currentUser.role==='financial')return;
+  const td=today(),tp=patients.filter(p=>p.date===td);
+  document.getElementById('statQueue').textContent=queue.date===td?queue.no:0;
+  document.getElementById('statToday').textContent=tp.length;document.getElementById('statFree').textContent=tp.filter(p=>p.status==='free').length;
+  document.getElementById('statMoney').textContent='$'+tp.reduce((s,p)=>s+Math.max(0,(p.amount||0)-(p.disc||0)),0).toFixed(0);
+  document.getElementById('newNo').textContent=(queue.date===td?queue.no+1:1);
+}
+function renderQueue(){
+  const from=document.getElementById('queueFromDate')?.value||'',to=document.getElementById('queueToDate')?.value||'',st=document.getElementById('queueFilterStatus')?.value||'',g=document.getElementById('queueFilterGender')?.value||'';
+  const list=patients.filter(p=>(!from||p.date>=from)&&(!to||p.date<=to)&&(!st||p.status===st)&&(!g||p.gender===g));
+  const el=document.getElementById('queueTableBody'),se=document.getElementById('queueSummary');
+  const pc=list.filter(p=>p.status==='paid').length,fc=list.filter(p=>p.status==='free').length;
+  const tm=list.reduce((s,p)=>s+Math.max(0,(p.amount||0)-(p.disc||0)),0);
+  const mc=list.filter(p=>p.gender==='male').length,fmc=list.filter(p=>p.gender==='female').length;
+  let dateLabel='';if(from&&to&&from===to)dateLabel=formatDate(from);else if(from||to)dateLabel=(from?formatDate(from):'...')+' — '+(to?formatDate(to):'...');else dateLabel='All Dates';
+  se.innerHTML=`<span class="summary-item">Date: <b>${dateLabel}</b></span><span class="summary-item">Total: <b>${list.length}</b></span><span class="summary-item">Paid: <b style="color:#f59e0b">${pc}</b></span><span class="summary-item">Free: <b style="color:#10b981">${fc}</b></span><span class="summary-item">Male: <b style="color:#0ea5e9">${mc}</b></span><span class="summary-item">Female: <b style="color:#ec4899">${fmc}</b></span><span class="summary-item">Money: <b style="color:#0ea5e9">$${tm.toFixed(2)}</b></span>`;
+  document.getElementById('queueCount').textContent=list.length;updateQueueFilterTags();
+  if(!list.length){el.innerHTML='<tr><td colspan="11" class="empty-state">Ma jiraan bukaano</td></tr>';return;}
+  const ia=currentUser&&currentUser.role==='admin';
+  el.innerHTML=list.map(p=>{const i=patients.indexOf(p);const f=Math.max(0,(p.amount||0)-(p.disc||0));const db=ia?`<button class="btn-sm btn-sm-red" onclick="deletePatient(${i})">Del</button>`:'';return`<tr><td style="color:#ef4444;font-weight:700;font-size:14px">${p.no||'-'}</td><td style="font-family:monospace">${p.pid}</td><td style="font-size:11px;color:#94a3b8">${formatDate(p.date)}</td><td style="font-weight:600">${stripEmojis(p.name)}</td><td>${p.gender==='male'?'<span style="color:#0ea5e9">M</span>':(p.gender==='female'?'<span style="color:#ec4899">F</span>':'-')}</td><td>${p.phone}</td><td>$${(p.amount||0).toFixed(2)}</td><td>${(p.disc||0)>0?'<span style="color:#ef4444">-$'+(p.disc||0).toFixed(2)+'</span>':''}</td><td style="font-weight:700">$${f.toFixed(2)}</td><td><span style="display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;background:${p.status==='free'?'rgba(16,185,129,0.2)':'rgba(245,158,11,0.2)'};color:${p.status==='free'?'#10b981':'#f59e0b'}">${p.status==='free'?'FREE':'PAID'}</span></td><td><button class="btn-sm" onclick="viewPatient(${i})">View</button> <button class="btn-sm btn-sm-purple" onclick="printPatientReceipt(${i})">Print</button> <button class="btn-sm btn-sm-yellow" onclick="editPatient(${i})">Edit</button> ${db}</td></tr>`;}).join('');
+}
+function addPatient(){
+  const name=document.getElementById('addName').value.trim(),phone=document.getElementById('addPhone').value.trim();
+  if(!name){showToast('Magaca required',false);return;}if(!phone){showToast('Phone required',false);return;}
+  const fees=parseFloat(document.getElementById('addFees').value)||0,disc=parseFloat(document.getElementById('addDisc').value)||0;if(disc>fees){showToast('Discount>Fees',false);return;}
+  const no=nextNo();patients.push({pid:String(pid++).padStart(4,'0'),no,date:document.getElementById('addDate').value||today(),time:new Date().toTimeString().split(' ')[0],name:stripEmojis(name),gender:selectedGender||'',age:parseInt(document.getElementById('addAge').value)||0,phone,address:stripEmojis(document.getElementById('addAddress').value.trim()||''),amount:fees,disc:disc,status:document.getElementById('addStatus').value});
+  savePatients();document.getElementById('addName').value='';document.getElementById('addPhone').value='';document.getElementById('addAge').value='';document.getElementById('addAddress').value='';document.getElementById('addFees').value=config.default_fees||0;document.getElementById('addDisc').value=0;document.getElementById('addStatus').value='paid';selectedGender='';document.getElementById('genderMale').className='gender-option';document.getElementById('genderFemale').className='gender-option';
+  updateAddTotal();updateStats();filterList();renderQueue();showToast('Number: '+no);
+}
+function filterList(){
+  const list=getFilteredListAll();const el=document.getElementById('allPatients');document.getElementById('totalCount').textContent=list.length;
+  const tf=list.reduce((s,p)=>s+Math.max(0,(p.amount||0)-(p.disc||0)),0);const mc=list.filter(p=>p.gender==='male').length,fmc=list.filter(p=>p.gender==='female').length;
+  document.getElementById('listSummary').innerHTML=`<span class="summary-item">Wadarta: <b>${list.length}</b></span><span class="summary-item">Paid: <b style="color:#f59e0b">${list.filter(p=>p.status==='paid').length}</b></span><span class="summary-item">Free: <b style="color:#10b981">${list.filter(p=>p.status==='free').length}</b></span><span class="summary-item">Male: <b style="color:#0ea5e9">${mc}</b></span><span class="summary-item">Female: <b style="color:#ec4899">${fmc}</b></span><span class="summary-item">Total: <b style="color:#0ea5e9">$${tf.toFixed(2)}</b></span>`;
+  updateListFilterTags();
+  if(!list.length){el.innerHTML='<tr><td colspan="12" class="empty-state">Ma jiraan</td></tr>';return;}
+  const ia=currentUser&&currentUser.role==='admin';
+  el.innerHTML=[...list].reverse().map(p=>{const i=patients.indexOf(p);const f=Math.max(0,(p.amount||0)-(p.disc||0));return`<tr><td style="color:#ef4444;font-weight:700">${p.no||'-'}</td><td style="font-family:monospace">${p.pid}</td><td style="font-size:11px;color:#94a3b8">${formatDate(p.date)}</td><td style="font-weight:600">${stripEmojis(p.name)}</td><td>${p.gender==='male'?'<span style="color:#0ea5e9">M</span>':(p.gender==='female'?'<span style="color:#ec4899">F</span>':'-')}</td><td>${p.age||'-'}</td><td>${p.phone}</td><td>$${(p.amount||0).toFixed(2)}</td><td>${(p.disc||0)>0?'<span style="color:#ef4444">-$'+(p.disc||0).toFixed(2)+'</span>':''}</td><td style="font-weight:700">$${f.toFixed(2)}</td><td><span style="display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;background:${p.status==='free'?'rgba(16,185,129,0.2)':'rgba(245,158,11,0.2)'};color:${p.status==='free'?'#10b981':'#f59e0b'}">${p.status==='free'?'FREE':'PAID'}</span></td><td><button class="btn-sm" onclick="viewPatient(${i})">View</button> <button class="btn-sm btn-sm-purple" onclick="printPatientReceipt(${i})">Print</button> <button class="btn-sm btn-sm-yellow" onclick="editPatient(${i})">Edit</button>${ia?` <button class="btn-sm btn-sm-red" onclick="deletePatient(${i})">Del</button>`:''}</td></tr>`;}).join('');
+}
+function deletePatient(i){if(!currentUser||currentUser.role!=='admin'){showToast('Admin only',false);return;}if(!confirm('Sure?'))return;patients.splice(i,1);savePatients();updateStats();filterList();renderQueue();showToast('Deleted');}
+function viewPatient(i){
+  const p=patients[i],f=Math.max(0,(p.amount||0)-(p.disc||0));
+  openModal(`<div style="text-align:center;margin-bottom:15px;"><div style="display:inline-block;padding:8px 20px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;"><span style="font-size:11px;color:#94a3b8;">Queue:</span><span style="font-size:24px;font-weight:700;color:#ef4444;margin-left:8px;">${p.no||'-'}</span></div></div><div style="font-size:13px;line-height:2;">${[['PID',p.pid],['Name',stripEmojis(p.name)],['Gender',p.gender==='male'?'Male':(p.gender==='female'?'Female':'-')],['Age',p.age||'-'],['Phone',p.phone],['Address',stripEmojis(p.address||'-')],['Date',formatDate(p.date)],['Time',p.time||'-']].map(r=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.05);padding:4px 0;"><span style="color:#94a3b8;">${r[0]}:</span><b>${r[1]}</b></div>`).join('')}<hr style="border-color:rgba(255,255,255,0.1);margin:8px 0;"><div style="display:flex;justify-content:space-between;padding:4px 0;"><span style="color:#94a3b8;">Fees:</span><b>$${(p.amount||0).toFixed(2)}</b></div><div style="display:flex;justify-content:space-between;padding:4px 0;"><span style="color:#94a3b8;">Discount:</span><b style="color:#ef4444">-$${(p.disc||0).toFixed(2)}</b></div><div style="display:flex;justify-content:space-between;padding:8px;background:rgba(14,165,233,0.1);border-radius:8px;margin-top:4px;"><span style="font-weight:700;">TOTAL:</span><b style="font-size:18px;color:#0ea5e9">$${f.toFixed(2)}</b></div><div style="text-align:center;margin-top:8px;"><span style="display:inline-block;padding:4px 16px;border-radius:20px;font-weight:700;background:${p.status==='free'?'rgba(16,185,129,0.2)':'rgba(245,158,11,0.2)'};color:${p.status==='free'?'#10b981':'#f59e0b'}">${p.status==='free'?'FREE':'PAID'}</span></div></div><div style="display:flex;gap:8px;margin-top:14px;"><button class="btn btn-purple" style="flex:1" onclick="closeModal();printPatientReceipt(${i})">Print</button><button class="btn btn-danger" style="flex:1" onclick="closeModal()">Close</button></div>`);
+}
+function editPatient(i){
+  const p=patients[i];
+  openModal(`<h3 style="margin:0 0 14px;font-size:15px;">Edit #${p.no||'-'}</h3><input type="hidden" id="editIdx" value="${i}"><label style="font-size:11px;">Magaca</label><input type="text" id="editName" class="input" value="${stripEmojis(p.name)}"><label style="font-size:11px;">Jinsiga</label><div style="display:flex;gap:8px;margin-bottom:10px;"><div class="gender-option ${p.gender==='male'?'active-male':''}" id="editGenderMale" onclick="document.getElementById('editGenderMale').className='gender-option active-male';document.getElementById('editGenderFemale').className='gender-option';document.getElementById('editGender').value='male'">Lab</div><div class="gender-option ${p.gender==='female'?'active-female':''}" id="editGenderFemale" onclick="document.getElementById('editGenderFemale').className='gender-option active-female';document.getElementById('editGenderMale').className='gender-option';document.getElementById('editGender').value='female'">Dhedig</div></div><input type="hidden" id="editGender" value="${p.gender||''}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div><label style="font-size:11px;">Da'da</label><input type="number" id="editAge" class="input" value="${p.age||''}" style="margin:0"></div><div><label style="font-size:11px;">Date</label><input type="date" id="editDate" class="input" value="${p.date}" style="margin:0"></div></div><label style="font-size:11px;">Phone</label><input type="tel" id="editPhone" class="input" value="${p.phone}"><label style="font-size:11px;">Address</label><input type="text" id="editAddr" class="input" value="${stripEmojis(p.address||'')}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div><label style="font-size:11px;">Fees</label><input type="number" id="editFees" class="input" value="${p.amount||0}" step="0.01" style="margin:0"></div><div><label style="font-size:11px;">Discount</label><input type="number" id="editDisc" class="input" value="${p.disc||0}" step="0.01" style="margin:0"></div></div><label style="font-size:11px;">Status</label><select id="editStatus" class="input"><option value="paid" ${p.status==='paid'?'selected':''}>Paid</option><option value="free" ${p.status==='free'?'selected':''}>Free</option></select><div style="display:flex;gap:10px;margin-top:14px;"><button class="btn btn-danger" style="flex:1" onclick="closeModal()">Cancel</button><button class="btn btn-primary" style="flex:1" onclick="savePatient()">Save</button></div>`);
+}
+function savePatient(){
+  const i=parseInt(document.getElementById('editIdx').value);if(i<0||i>=patients.length)return;const p=patients[i];
+  const n=document.getElementById('editName').value.trim(),ph=document.getElementById('editPhone').value.trim();if(!n||!ph){showToast('Required',false);return;}
+  const fe=parseFloat(document.getElementById('editFees').value)||0,di=parseFloat(document.getElementById('editDisc').value)||0;if(di>fe){showToast('Disc>Fees',false);return;}
+  p.name=stripEmojis(n);p.gender=document.getElementById('editGender').value||'';p.age=parseInt(document.getElementById('editAge').value)||0;p.date=document.getElementById('editDate').value||p.date;p.phone=ph;p.address=stripEmojis(document.getElementById('editAddr').value.trim());p.amount=fe;p.disc=di;p.status=document.getElementById('editStatus').value;
+  savePatients();updateStats();filterList();renderQueue();closeModal();showToast('Updated');
+}
+
+// ============ FINANCIAL ============
+function loadTransactions(){try{transactions=JSON.parse(localStorage.getItem('transactions')||'[]');if(transactions.length)finId=Math.max(...transactions.map(x=>parseInt(x.id)||0))+1;else finId=1;}catch(e){transactions=[];finId=1;}updateFinStats();}
+function saveTransactions(){localStorage.setItem('transactions',JSON.stringify(transactions));}
+function updateFinStats(){
+  const list=getFilteredFinList();const ti=list.reduce((s,t)=>s+(t.amountIn||0),0),to=list.reduce((s,t)=>s+(t.amountOut||0),0);
+  document.getElementById('finTotalIn').textContent='$'+formatMoney(ti);document.getElementById('finTotalOut').textContent='$'+formatMoney(to);
+  document.getElementById('finBalance').textContent='$'+formatMoney(ti-to);document.getElementById('finCount').textContent=list.length;
+}
+function openAddTransactionModal(){openModal(`<h3 style="margin:0 0 14px;font-size:15px;">Cusub</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div><label style="font-size:11px;">Date</label><input type="date" id="trDate" class="input" value="${today()}" style="margin:0"></div><div><label style="font-size:11px;">ID</label><input type="text" class="input" value="${finId}" style="margin:0" readonly></div></div><label style="font-size:11px;">Magaca</label><input type="text" id="trName" class="input" placeholder="Name"><label style="font-size:11px;">Account/Phone</label><input type="text" id="trAccount" class="input" placeholder="Account"><label style="font-size:11px;">Nooca</label><select id="trType" class="input"><option value="in">Income</option><option value="out">Expense</option></select><label style="font-size:11px;">Lacagta ($)</label><input type="number" id="trAmount" class="input" value="0" min="0" step="0.01"><label style="font-size:11px;">Faahfaahin</label><textarea id="trDetails" class="input" rows="3" style="resize:vertical;"></textarea><div style="display:flex;gap:10px;margin-top:14px;"><button class="btn btn-primary" style="flex:1" onclick="closeModal()">Cancel</button><button class="btn btn-teal" style="flex:1" onclick="addTransaction()">Save</button></div>`);}
+function addTransaction(){const n=document.getElementById('trName').value.trim(),a=parseFloat(document.getElementById('trAmount').value)||0;if(!n){showToast('Name required',false);return;}if(a<=0){showToast('Amount required',false);return;}const t=document.getElementById('trType').value,ai=t==='in'?a:0,ao=t==='out'?a:0;const pb=transactions.length>0?transactions[transactions.length-1].balance:0;transactions.push({id:finId++,date:document.getElementById('trDate').value||today(),name:stripEmojis(n),account:stripEmojis(document.getElementById('trAccount').value.trim()),type:t,amountIn:ai,amountOut:ao,balance:pb+ai-ao,details:stripEmojis(document.getElementById('trDetails').value.trim()),time:new Date().toTimeString().split(' ')[0],createdBy:currentUser?currentUser.username:'unknown'});saveTransactions();filterTransactions();updateFinStats();closeModal();showToast('Added');}
+function filterTransactions(){
+  const list=getFilteredFinList();const el=document.getElementById('finTableBody');
+  const fi=list.reduce((s,t)=>s+(t.amountIn||0),0),fo=list.reduce((s,t)=>s+(t.amountOut||0),0);
+  const inc=list.filter(t=>t.type==='in').length,exp=list.filter(t=>t.type==='out').length;
+  document.getElementById('finSummary').innerHTML=`<span class="summary-item">Records: <b>${list.length}</b></span><span class="summary-item">Income (${inc}): <b style="color:#10b981">$${formatMoney(fi)}</b></span><span class="summary-item">Expense (${exp}): <b style="color:#ef4444">$${formatMoney(fo)}</b></span><span class="summary-item">Net: <b style="color:${(fi-fo)>=0?'#0ea5e9':'#ef4444'}">$${formatMoney(fi-fo)}</b></span>`;
+  updateFinFilterTags();updateFinStats();
+  if(!list.length){el.innerHTML='<tr><td colspan="10" class="empty-state">Ma jiraan</td></tr>';return;}
+  el.innerHTML=list.map(tr=>{const i=transactions.indexOf(tr);return`<tr><td style="font-weight:700;font-family:monospace">#${tr.id}</td><td style="font-size:11px">${formatDate(tr.date)}</td><td style="font-weight:600">${stripEmojis(tr.name)}</td><td>${stripEmojis(tr.account||'-')}</td><td class="amount-in">${tr.amountIn>0?'+$'+formatMoney(tr.amountIn):''}</td><td class="amount-out">${tr.amountOut>0?'-$'+formatMoney(tr.amountOut):''}</td><td style="font-weight:700;color:${tr.balance>=0?'#10b981':'#ef4444'}">$${formatMoney(tr.balance)}</td><td>${tr.amountIn>0?'<span class="type-in">IN</span>':'<span class="type-out">OUT</span>'}</td><td style="max-width:120px;overflow:hidden;text-overflow:ellipsis">${stripEmojis(tr.details||'-')}</td><td><button class="btn-sm btn-sm-purple" onclick="printSingleTransaction(${i})">Print</button> <button class="btn-sm btn-sm-yellow" onclick="editTransaction(${i})">Edit</button>${currentUser&&currentUser.role==='admin'?` <button class="btn-sm btn-sm-red" onclick="deleteTransaction(${i})">Del</button>`:''}</td></tr>`;}).join('');
+}
+function editTransaction(i){const tr=transactions[i];if(!tr)return;const t=tr.amountIn>0?'in':'out',a=tr.amountIn>0?tr.amountIn:tr.amountOut;openModal(`<h3 style="margin:0 0 14px;font-size:15px;">Edit #${tr.id}</h3><input type="hidden" id="editTrIdx" value="${i}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div><label style="font-size:11px;">Date</label><input type="date" id="editTrDate" class="input" value="${tr.date}" style="margin:0"></div><div><label style="font-size:11px;">ID</label><input type="text" class="input" value="${tr.id}" style="margin:0" readonly></div></div><label style="font-size:11px;">Name</label><input type="text" id="editTrName" class="input" value="${stripEmojis(tr.name)}"><label style="font-size:11px;">Account</label><input type="text" id="editTrAccount" class="input" value="${stripEmojis(tr.account||'')}"><label style="font-size:11px;">Type</label><select id="editTrType" class="input"><option value="in" ${t==='in'?'selected':''}>Income</option><option value="out" ${t==='out'?'selected':''}>Expense</option></select><label style="font-size:11px;">Amount</label><input type="number" id="editTrAmount" class="input" value="${a}" step="0.01"><label style="font-size:11px;">Details</label><textarea id="editTrDetails" class="input" rows="3" style="resize:vertical;">${stripEmojis(tr.details||'')}</textarea><div style="display:flex;gap:10px;margin-top:14px;"><button class="btn btn-danger" style="flex:1" onclick="closeModal()">Cancel</button><button class="btn btn-teal" style="flex:1" onclick="saveTransaction()">Save</button></div>`);}
+function saveTransaction(){const i=parseInt(document.getElementById('editTrIdx').value);if(i<0||i>=transactions.length)return;const n=document.getElementById('editTrName').value.trim(),a=parseFloat(document.getElementById('editTrAmount').value)||0,t=document.getElementById('editTrType').value;if(!n||a<=0){showToast('Required',false);return;}transactions[i].date=document.getElementById('editTrDate').value||transactions[i].date;transactions[i].name=stripEmojis(n);transactions[i].account=stripEmojis(document.getElementById('editTrAccount').value.trim());transactions[i].type=t;transactions[i].amountIn=t==='in'?a:0;transactions[i].amountOut=t==='out'?a:0;transactions[i].details=stripEmojis(document.getElementById('editTrDetails').value.trim());recalcBalances();saveTransactions();filterTransactions();updateFinStats();closeModal();showToast('Updated');}
+function deleteTransaction(i){if(!confirm('Sure?'))return;transactions.splice(i,1);recalcBalances();saveTransactions();filterTransactions();updateFinStats();showToast('Deleted');}
+function recalcBalances(){let b=0;transactions.forEach(t=>{b+=(t.amountIn||0)-(t.amountOut||0);t.balance=b;});}
+
+// ============ SETTINGS ============
+function uploadLogo(){const f=document.getElementById('logoFile').files[0];if(!f)return;if(f.size>2*1024*1024){showToast('Logo<2MB',false);return;}const r=new FileReader();r.onload=e=>{logo=e.target.result;localStorage.setItem('logo',logo);showLogo();showToast('Logo updated');};r.readAsDataURL(f);}
+function delLogo(){if(!confirm('Sure?'))return;logo=null;localStorage.removeItem('logo');showLogo();showToast('Logo removed');}
+function showLogo(){['loginLogo','headerLogo','adminLogo'].forEach((id,i)=>{const el=document.getElementById(id),ph=document.getElementById(['loginLogoPlaceholder','headerLogoPlaceholder','adminLogoPlaceholder'][i]);if(logo){if(el){el.src=logo;el.style.display='block';}if(ph)ph.style.display='none';}else{if(el)el.style.display='none';if(ph)ph.style.display='block';}});}
+function loadLogo(){const s=localStorage.getItem('logo');if(s)logo=s;showLogo();}
+function loadSettings(){
+  try{const s=localStorage.getItem('config');if(s)config={...config,...JSON.parse(s)};}catch(e){}
+  document.getElementById('setHeader1').value=config.header_line1||'';document.getElementById('setHeader2').value=config.header_line2||'';document.getElementById('setHeader3').value=config.header_line3||'';document.getElementById('setHeader4').value=config.header_line4||'';
+  document.getElementById('setFooter1').value=config.footer_line1||'';document.getElementById('setFooter2').value=config.footer_line2||'';document.getElementById('setFooter3').value=config.footer_line3||'';
+  document.getElementById('setFontHeader').value=config.font_header||12;document.getElementById('setFontBody').value=config.font_body||9;
+  document.getElementById('setDefaultFees').value=config.default_fees||0;document.getElementById('addFees').value=config.default_fees||0;updateAddTotal();
+}
+function saveSettings(){
+  config.header_line1=stripEmojis(document.getElementById('setHeader1').value.trim()||'ISBITAALKA ALIXSAAN');config.header_line2=stripEmojis(document.getElementById('setHeader2').value.trim());config.header_line3=stripEmojis(document.getElementById('setHeader3').value.trim());config.header_line4=stripEmojis(document.getElementById('setHeader4').value.trim());
+  config.footer_line1=stripEmojis(document.getElementById('setFooter1').value.trim()||'Thank you');config.footer_line2=stripEmojis(document.getElementById('setFooter2').value.trim());config.footer_line3=stripEmojis(document.getElementById('setFooter3').value.trim());
+  config.font_header=parseInt(document.getElementById('setFontHeader').value)||12;config.font_body=parseInt(document.getElementById('setFontBody').value)||9;config.default_fees=parseFloat(document.getElementById('setDefaultFees').value)||0;
+  savePdfSettingsToConfig();localStorage.setItem('config',JSON.stringify(config));
+  document.getElementById('addFees').value=config.default_fees||0;updateAddTotal();showToast('Settings saved');
+}
+function selectTemplate(t){config.pdf_template=t;document.querySelectorAll('.template-preview').forEach(e=>e.classList.remove('active'));const el=document.getElementById('tpl_'+t);if(el)el.classList.add('active');}
+function selectPdfColor(c){config.pdf_color=c;document.querySelectorAll('[id^="clr_"]').forEach(e=>e.classList.remove('active'));const el=document.getElementById('clr_'+c.replace('#',''));if(el)el.classList.add('active');}
+function selectTableColor(c){config.pdf_table_color=c;document.querySelectorAll('[id^="tclr_"]').forEach(e=>e.classList.remove('active'));const el=document.getElementById('tclr_'+c.replace('#',''));if(el)el.classList.add('active');}
+function savePdfSettingsToConfig(){config.pdf_border=document.getElementById('setPdfBorder').value;config.pdf_size=document.getElementById('setPdfSize').value;config.pdf_show_logo=document.getElementById('setPdfShowLogo').checked;config.pdf_show_date=document.getElementById('setPdfShowDate').checked;config.pdf_show_summary=document.getElementById('setPdfShowSummary').checked;}
+function loadPdfSettingsToUI(){selectTemplate(config.pdf_template||'classic');selectPdfColor(config.pdf_color||'#1e3a5f');selectTableColor(config.pdf_table_color||'#0ea5e9');document.getElementById('setPdfBorder').value=config.pdf_border||'grid';document.getElementById('setPdfSize').value=config.pdf_size||'a4';document.getElementById('setPdfShowLogo').checked=config.pdf_show_logo!==false;document.getElementById('setPdfShowDate').checked=config.pdf_show_date!==false;document.getElementById('setPdfShowSummary').checked=config.pdf_show_summary!==false;}
+
+// ============ BACKUP ============
+function importBackup(){const f=document.getElementById('backupFile').files[0];if(!f){showToast('Select file',false);return;}const r=new FileReader();r.onload=e=>{try{const d=JSON.parse(e.target.result);if(d.patients){patients=d.patients;savePatients();}if(d.transactions){transactions=d.transactions;saveTransactions();}if(d.config){config={...config,...d.config};localStorage.setItem('config',JSON.stringify(config));}if(d.logo){logo=d.logo;localStorage.setItem('logo',logo);showLogo();}if(d.users)users=d.users;if(d.admins)admins=d.admins;if(d.financials)financials=d.financials;if(d.queue){queue=d.queue;saveQueue();}saveUsers();loadAll();loadSettings();loadPdfSettingsToUI();showToast('Imported');}catch(err){showToast('Bad file',false);}};r.readAsText(f);}
+function exportBackup(){const d={patients,transactions,config,logo,users,admins,financials,queue,exportDate:today()};const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ALIXSAAN_Backup_'+today()+'.json';a.click();showToast('Exported');}
+function resetPatients(){if(!confirm('Sure?')||!confirm('FINAL WARNING!'))return;patients=[];queue={date:'',no:0};pid=1;savePatients();saveQueue();loadAll();showToast('Deleted');}
+function resetTransactions(){if(!confirm('Sure?')||!confirm('FINAL WARNING!'))return;transactions=[];finId=1;saveTransactions();loadAll();showToast('Deleted');}
+function resetAll(){if(!confirm('DELETE ALL?')||!confirm('FINAL WARNING!'))return;patients=[];transactions=[];queue={date:'',no:0};pid=1;finId=1;localStorage.removeItem('patients');localStorage.removeItem('transactions');localStorage.removeItem('queue');loadAll();showToast('All deleted');}
+function loadAll(){loadPatients();loadTransactions();updateStats();updateFinStats();filterList();renderQueue();filterTransactions();if(currentUser&&currentUser.role==='admin')refreshUsers();}
+
+// ============ EVENTS ============
+document.getElementById('addFees').addEventListener('input',updateAddTotal);
+document.getElementById('addDisc').addEventListener('input',updateAddTotal);
+
+// ============ INIT ============
+document.getElementById('addDate').value=today();
+document.getElementById('queueFromDate').value=today();
+document.getElementById('queueToDate').value=today();
+loadUsers();loadLogo();loadSettings();loadQueue();updateAddTotal();
+</script>
+</body>
+</html>
